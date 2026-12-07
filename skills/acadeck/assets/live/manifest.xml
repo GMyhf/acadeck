@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="TaskPaneApp">
+  <Id>4f17a95e-2fdf-4d38-90c4-d20be169ca11</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>acadeck</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="acadeck 共编"/>
+  <Description DefaultValue="对当前 PowerPoint 检查并应用 Agent 的对象修改。"/>
+  <IconUrl DefaultValue="{{BASE}}/icon.png"/>
+  <SupportUrl DefaultValue="https://github.com/Very12345/acadeck"/>
+  <Hosts><Host Name="Presentation"/></Hosts>
+  <Requirements><Sets DefaultMinVersion="1.5"><Set Name="PowerPointApi"/></Sets></Requirements>
+  <DefaultSettings><SourceLocation DefaultValue="{{BASE}}/index.html"/></DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>

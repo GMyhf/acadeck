@@ -49,6 +49,13 @@ python $Tool --deck work/deck.pptx apply work/merged.json --preview work/preview
 
 apply 先用 PowerPoint 预演，再写回当前稿，并从保存后的文件复核页序、对象、公式、媒体、动画和备注。自动合并覆盖普通文本、位置与尺寸、普通内嵌图片、备注和新增整页。已有页的删除与重排、复杂对象和动画配对需要在主稿里处理。Git 可以审查修改单并保存 PPTX 版本，同一份 PPT 的实时多人编辑可用 PowerPoint 共同创作。 [修改单与冲突处理](skills/acadeck/references/35-native-revision.md)
 
+### 实时共编与 Git 工作树
+
+可以在 Microsoft 365 的 PowerPoint 共同创作稿里打开 acadeck 任务窗格，让真人继续编辑，多位 Agent 并行提交对象修改。任务窗格按顺序核对并写入，过期或不一致的操作停下来核查。适合简单文本及位置、尺寸改动。
+
+也可以使用 Git worktree 分开操作本地副本，把修改单提交到 PR。汇总人可同时读取几个提交或 PR 的修改单、检查冲突并通过原生 PowerPoint 写回。现有自动 diff、逻辑页码和讲稿同步继续适用。 [两条协作路径与测试方法](skills/acadeck/references/36-collaboration.md)
+
+
 ### 统一编号与讲稿
 
 插页后自动同步。你在 PowerPoint 里手工调整了页序或备注，也可以让 Agent 单独运行：
