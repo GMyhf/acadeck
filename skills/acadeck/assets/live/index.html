@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>acadeck 共编</title>
+<style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 20px; color: #282128; background: #fffdfd; }
+h1 { font-size: 25px; color: #86243c; margin: 0 0 16px; }
+label { display: block; margin: 10px 0; }
+input { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 7px; border: 1px solid #cbaeb6; }
+button { padding: 6px 10px; margin: 4px 2px 4px 0; background: #fff4f6; color: #69273b; border: 1px solid #cbaeb6; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+details { margin-top: 20px; }
+</style>
+<h1>acadeck 共编</h1>
+<label>房间 <input id="room" autocomplete="off" value="demo"></label>
+<label>编辑口令 <input id="secret" type="password" autocomplete="off"></label>
+<button id="connect" disabled>连接当前稿</button>
+<button id="disconnect" disabled>断开</button>
+<button id="selected">显示选中页 ID</button>
+<p>如要实时修改正文，请先在 PowerPoint 选择窗格中把普通文本框命名为 <code>aca-live:名称</code>。</p>
+<p id="status" role="status">正在等待 PowerPoint。</p>
+<pre id="details"></pre>
+<details>
+<summary>确认一次待核对的写入</summary>
+<label>任务 ID <input id="job-id" autocomplete="off"></label>
+<button id="ack">已看过原稿，恢复队列</button>
+</details>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script type="module" src="/host.mjs"></script>
+</html>
