@@ -1,0 +1,1740 @@
+{
+  "meta": {
+    "schema": "acadeck.reference_tokens/1",
+    "source_file": "pt(1).pptx",
+    "source_bytes": 68223377,
+    "slide_count": 52,
+    "media_count": 139,
+    "extracted_by": "skills/acadeck/scripts/probe_deck.py",
+    "render_available": true,
+    "render_tool": "PowerPoint COM (POWERPNT.EXE 16)",
+    "render_size": [
+      1600,
+      900
+    ],
+    "units": {
+      "emu_per_inch": 914400,
+      "emu_per_point": 12700
+    },
+    "notes": "All numbers are measured from the OOXML parts; nothing is estimated."
+  },
+  "canvas": {
+    "width_emu": 12192000,
+    "height_emu": 6858000,
+    "width_in": 13.3333,
+    "height_in": 7.5,
+    "width_pt": 960,
+    "height_pt": 540,
+    "ratio": "16:9",
+    "background": "#FFFFFF",
+    "background_source": "slideMaster1.xml p:bg solidFill FFFFFF (44/52 slides inherit; 8 restate it)",
+    "layouts": 1,
+    "layout_part": "ppt/slideLayouts/slideLayout1.xml",
+    "master_part": "ppt/slideMasters/slideMaster1.xml",
+    "theme_part": "ppt/theme/theme1.xml"
+  },
+  "grid": {
+    "tolerance_emu": 18288,
+    "tolerance_in": 0.02,
+    "anchors": {
+      "title_box": {
+        "x": 2545656,
+        "y": 391493,
+        "cx": 6604000,
+        "cy": 825500,
+        "in": [
+          2.784,
+          0.428,
+          7.222,
+          0.903
+        ],
+        "pages": 39,
+        "shape_name": "AutoShape 11"
+      },
+      "page_number_box": {
+        "x": 11176000,
+        "y": 381000,
+        "cx": 508000,
+        "cy": 369332,
+        "in": [
+          12.222,
+          0.417,
+          0.556,
+          0.404
+        ],
+        "pages": 51,
+        "shape_name": "文本框 12",
+        "field": "slidenum",
+        "size_pt": 18
+      },
+      "text_column_left": {
+        "emu": 2545656,
+        "in": 2.784,
+        "uses": 46
+      },
+      "text_column_right": {
+        "emu": 9149656,
+        "in": 10.006,
+        "note": "= title x + title cx"
+      },
+      "vertical_rule": {
+        "x": 2164656,
+        "y": 589464,
+        "cx": 0,
+        "cy": 3624727,
+        "in": [
+          2.367,
+          0.645,
+          0,
+          3.964
+        ],
+        "width_pt": 1,
+        "color": "#C00000",
+        "pages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "horizontal_bands": [
+      {
+        "name": "page-furniture",
+        "y_in": [
+          0.417,
+          1.331
+        ],
+        "holds": [
+          "slide title",
+          "page number"
+        ]
+      },
+      {
+        "name": "content",
+        "y_in": [
+          1.42,
+          6.63
+        ],
+        "holds": [
+          "body",
+          "figures"
+        ]
+      },
+      {
+        "name": "footer",
+        "y_in": [
+          6.25,
+          7.5
+        ],
+        "holds": [
+          "bottom-right deco only"
+        ]
+      }
+    ],
+    "text_left_clusters_in": [
+      [
+        12.222,
+        51
+      ],
+      [
+        2.784,
+        46
+      ],
+      [
+        6.692,
+        14
+      ],
+      [
+        1.319,
+        9
+      ],
+      [
+        6.839,
+        9
+      ],
+      [
+        5.87,
+        9
+      ],
+      [
+        1.806,
+        7
+      ],
+      [
+        1.101,
+        5
+      ]
+    ],
+    "text_top_clusters_in": [
+      [
+        0.422,
+        90
+      ],
+      [
+        1.664,
+        11
+      ],
+      [
+        0.347,
+        7
+      ],
+      [
+        2.472,
+        6
+      ],
+      [
+        1.505,
+        5
+      ],
+      [
+        1.552,
+        5
+      ],
+      [
+        3.353,
+        4
+      ]
+    ],
+    "right_edge_clusters_in": [
+      [
+        12.778,
+        55
+      ],
+      [
+        10.006,
+        39
+      ],
+      [
+        11.665,
+        22
+      ],
+      [
+        11.646,
+        11
+      ]
+    ],
+    "bottom_edge_clusters_in": [
+      [
+        0.821,
+        51
+      ],
+      [
+        1.331,
+        39
+      ],
+      [
+        6.527,
+        11
+      ]
+    ],
+    "columns": {
+      "kind": "two-region (text column + figure zone), not a multi-column grid",
+      "text_column_width_in": 7.222,
+      "figure_zone_in": [
+        6.0,
+        12.11
+      ],
+      "overlap_allowed": true
+    },
+    "margins_effective_in": {
+      "left": 2.784,
+      "top": 0.428,
+      "right": 0.556,
+      "bottom": 0.417
+    },
+    "bleed": {
+      "count": 29,
+      "full_bleed_pictures": 0,
+      "max_picture_coverage": 0.546,
+      "intentional": true
+    }
+  },
+  "palettes": {
+    "theme": {
+      "name": "Office",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#44546A",
+      "lt2": "#E7E6E6",
+      "accent1": "#4472C4",
+      "accent2": "#ED7D31",
+      "accent3": "#A5A5A5",
+      "accent4": "#FFC000",
+      "accent5": "#5B9BD5",
+      "accent6": "#70AD47",
+      "hlink": "#0563C1",
+      "folHlink": "#954F72",
+      "used_by_design": false,
+      "note": "stock Office palette; schemeClr hits (accent1 443x) come from inert p:style refs and 3D materials, not from visible fills"
+    },
+    "brand": {
+      "primary": "#C00000",
+      "uses_total": 320,
+      "as_text": 82,
+      "as_fill": 230,
+      "as_line": 8,
+      "contrast_on_white": 6.48
+    },
+    "ink": {
+      "body": "#2F2F2F",
+      "body_uses": 104,
+      "body_contrast_on_white": 13.39,
+      "heading_alt": "#1F2329",
+      "heading_alt_uses": 12,
+      "secondary": "#555555",
+      "secondary_uses": 3
+    },
+    "highlight": {
+      "band": "#FF7C80",
+      "band_alpha": 80000,
+      "band_uses": 14,
+      "band_blended_on_white": "#FF9699",
+      "band_text_color": "#000000",
+      "band_text_contrast": 10.07,
+      "label_chip": "#5B9BD5 + lumMod 60000 + lumOff 40000",
+      "label_chip_blended": "#A8C6E8",
+      "label_chip_contrast_on_white": 1.84
+    },
+    "observed_srgb_top": [
+      [
+        "#C00000",
+        320
+      ],
+      [
+        "#2F2F2F",
+        104
+      ],
+      [
+        "#333333",
+        75
+      ],
+      [
+        "#FFFFFF",
+        62
+      ],
+      [
+        "#06BB9A",
+        34
+      ],
+      [
+        "#FFC000",
+        20
+      ],
+      [
+        "#EA6759",
+        20
+      ],
+      [
+        "#5BA3EB",
+        18
+      ],
+      [
+        "#F84D4D",
+        18
+      ],
+      [
+        "#FF7C80",
+        14
+      ],
+      [
+        "#1F2329",
+        12
+      ],
+      [
+        "#F4AA34",
+        10
+      ],
+      [
+        "#DEE0E3",
+        8
+      ],
+      [
+        "#52A7E0",
+        8
+      ],
+      [
+        "#002060",
+        4
+      ],
+      [
+        "#FF6B42",
+        4
+      ],
+      [
+        "#555555",
+        3
+      ],
+      [
+        "#5B9BD5",
+        3
+      ],
+      [
+        "#000000",
+        2
+      ],
+      [
+        "#8C201E",
+        2
+      ],
+      [
+        "#F4B919",
+        1
+      ],
+      [
+        "#B9F5BA",
+        1
+      ],
+      [
+        "#FF4C41",
+        1
+      ]
+    ],
+    "distinct_srgb": 23,
+    "alpha_steps": {
+      "deco_blocks": [
+        5000,
+        5500,
+        6000,
+        7000,
+        8000,
+        9000,
+        12000,
+        13000,
+        14000,
+        15000,
+        16000,
+        20000,
+        23000,
+        25000,
+        30000
+      ],
+      "solid_red_by_alpha": {
+        "8000": 42,
+        "9000": 42,
+        "25000": 39,
+        "30000": 39,
+        "7000": 12,
+        "5500": 9,
+        "6000": 8,
+        "12000": 8,
+        "15000": 8
+      },
+      "shadow": 65000,
+      "band": 78000,
+      "rule": "outer blocks (2.26 in^2) 8-9%, inner blocks (0.945 in^2) 25-30%; area ratio 2.39 -> alpha ratio 3.1-3.3 (~1/area^1.3)"
+    },
+    "gradients": {
+      "count_in_slides": 14,
+      "pages": [
+        43
+      ],
+      "stops": [
+        {
+          "from": "#06BB9A",
+          "to": "#2F2F2F",
+          "pos": [
+            0,
+            100000
+          ],
+          "ang": 0
+        },
+        {
+          "from": "#06BB9A",
+          "to": "#2F2F2F",
+          "pos": [
+            0,
+            100000
+          ],
+          "ang": 10800000
+        },
+        {
+          "from": "#F84D4D",
+          "to": "#5BA3EB",
+          "pos": [
+            0,
+            100000
+          ],
+          "ang": 5400000,
+          "scaled": 1
+        },
+        {
+          "from": "#5BA3EB",
+          "to": "#F84D4D",
+          "pos": [
+            56000,
+            31000
+          ],
+          "ang": 0,
+          "note": "stops out of order"
+        }
+      ],
+      "used_by_design": false
+    },
+    "semantic_map": {
+      "brand_accent": "#C00000",
+      "body_text": "#2F2F2F",
+      "toc_label": "#1F2329",
+      "secondary_meta": "#555555",
+      "highlight_band": "#FF7C80@80%",
+      "background": "#FFFFFF",
+      "experiment_vs_theory": "no colour distinction; only one accent colour exists"
+    }
+  },
+  "fonts": {
+    "theme": {
+      "major": {
+        "latin": "Arial",
+        "ea": "",
+        "cs": "",
+        "hans": "宋体"
+      },
+      "minor": {
+        "latin": "Arial",
+        "ea": "",
+        "cs": "",
+        "hans": "宋体"
+      },
+      "used_by_design": false
+    },
+    "actual": {
+      "latin_top": [
+        [
+          "微软雅黑",
+          84
+        ],
+        [
+          "Arial",
+          13
+        ],
+        [
+          "Noto Sans SC",
+          9
+        ],
+        [
+          "SimSun",
+          6
+        ],
+        [
+          "Cambria Math",
+          2
+        ]
+      ],
+      "ea_top": [
+        [
+          "微软雅黑",
+          102
+        ],
+        [
+          "Noto Sans SC",
+          9
+        ],
+        [
+          "SimSun",
+          6
+        ],
+        [
+          "Cambria Math",
+          2
+        ]
+      ]
+    },
+    "pairing_rule": "latin = ea = sym = 微软雅黑 for every designed run",
+    "secondary_typeface": {
+      "name": "Noto Sans SC",
+      "runs": 9,
+      "usage": "TOC index numerals 01/02/03 on pages 7, 8, 33",
+      "size_pt": 44,
+      "bold": true,
+      "italic": false,
+      "embedded": false,
+      "fallback_risk": true
+    },
+    "math_typeface": "Cambria Math (OMML only, 2 runs)",
+    "embedded_in_package": false,
+    "paragraph": {
+      "lnSpc_pct": {
+        "125000": 76,
+        "100000": 33,
+        "150000": 7,
+        "70000": 1
+      },
+      "spc_pt": {
+        "3.0": 1
+      },
+      "spc_usage": "CONTENTS only (p7)",
+      "align": {
+        "ctr": 354,
+        "l": 78,
+        "r": 51,
+        "just": 2
+      },
+      "bullet": "none",
+      "marL": 0,
+      "indent": 0
+    },
+    "text_frame": {
+      "insets": {
+        "lIns": 0,
+        "tIns": 0,
+        "rIns": 0,
+        "bIns": 0
+      },
+      "anchor": "ctr",
+      "wrap": "square"
+    }
+  },
+  "type_scale": {
+    "ladder_pt": [
+      180.0,
+      72.0,
+      60.0,
+      50.0,
+      44.0,
+      40.0,
+      36.0,
+      32.0,
+      28.0,
+      24.0,
+      20.0,
+      18.0,
+      14.0,
+      12.0,
+      11.0,
+      10.5
+    ],
+    "ladder_counts": {
+      "180.0": {
+        "runs": 2,
+        "slides": 1,
+        "bold": 2
+      },
+      "72.0": {
+        "runs": 4,
+        "slides": 4,
+        "bold": 4
+      },
+      "60.0": {
+        "runs": 2,
+        "slides": 2,
+        "bold": 2
+      },
+      "50.0": {
+        "runs": 3,
+        "slides": 1,
+        "bold": 0
+      },
+      "44.0": {
+        "runs": 9,
+        "slides": 3,
+        "bold": 9
+      },
+      "40.0": {
+        "runs": 3,
+        "slides": 3,
+        "bold": 3
+      },
+      "36.0": {
+        "runs": 7,
+        "slides": 7,
+        "bold": 7
+      },
+      "32.0": {
+        "runs": 57,
+        "slides": 39,
+        "bold": 57
+      },
+      "28.0": {
+        "runs": 10,
+        "slides": 4,
+        "bold": 9
+      },
+      "24.0": {
+        "runs": 143,
+        "slides": 40,
+        "bold": 43
+      },
+      "20.0": {
+        "runs": 3,
+        "slides": 2,
+        "bold": 1
+      },
+      "18.0": {
+        "runs": 56,
+        "slides": 51,
+        "bold": 0
+      },
+      "14.0": {
+        "runs": 9,
+        "slides": 2,
+        "bold": 1
+      },
+      "12.0": {
+        "runs": 4,
+        "slides": 1,
+        "bold": 0
+      },
+      "11.0": {
+        "runs": 7,
+        "slides": 1,
+        "bold": 0
+      },
+      "10.5": {
+        "runs": 2,
+        "slides": 1,
+        "bold": 0
+      }
+    },
+    "roles": {
+      "page_number": {
+        "pt": 18,
+        "bold": false,
+        "color": "#2F2F2F",
+        "align": "r"
+      },
+      "body": {
+        "pt": 24,
+        "bold": false,
+        "color": "#2F2F2F",
+        "lnSpc_pct": 125
+      },
+      "body_emphasis": {
+        "pt": 24,
+        "bold": true,
+        "color": "#C00000"
+      },
+      "toc_label": {
+        "pt": 28,
+        "bold": true,
+        "color": "#1F2329"
+      },
+      "toc_index": {
+        "pt": 44,
+        "bold": true,
+        "color": "#C00000",
+        "typeface": "Noto Sans SC"
+      },
+      "slide_title": {
+        "pt": 32,
+        "bold": true,
+        "color": "#C00000",
+        "lnSpc_pct": 125
+      },
+      "quote_band": {
+        "pt": 40,
+        "bold": true,
+        "color": "#000000"
+      },
+      "section_name": {
+        "pt": 72,
+        "bold": true,
+        "color": "#C00000"
+      },
+      "cover_title": {
+        "pt": 60,
+        "bold": true,
+        "color": "#C00000"
+      },
+      "section_numeral": {
+        "pt": 180,
+        "bold": true,
+        "color": "#C00000"
+      },
+      "caption": {
+        "pt": 12,
+        "bold": false,
+        "note": "only inside imported figures; no deck-level caption style"
+      }
+    },
+    "ratio_note": "roughly 1.25x geometric: 18 -> 24 -> 32 -> 40 -> 50 -> 60 -> 72, with half-steps 28/36/44"
+  },
+  "layout_families": [
+    {
+      "id": "F1",
+      "name": "cover",
+      "count": 1,
+      "pages": [
+        1
+      ],
+      "skeleton": [
+        "4 deco blocks (cover variant)",
+        "full-width 60pt title",
+        "full-width 24pt meta (2 paragraphs)"
+      ],
+      "params": {
+        "title_box": {
+          "x": 0,
+          "y": 2701644,
+          "cx": 12192000,
+          "cy": 1397000
+        },
+        "title_pt": 60,
+        "title_color": "#C00000",
+        "align": "ctr",
+        "meta_box": {
+          "x": 0,
+          "y": 3873500,
+          "cx": 12192000,
+          "cy": 889000
+        },
+        "meta_pt": 24,
+        "meta_color": "#555555",
+        "lnSpc_pct": 125,
+        "deco": [
+          {
+            "x": -508000,
+            "y": -635000,
+            "cx": 2794000,
+            "cy": 2794000,
+            "alpha": 6000
+          },
+          {
+            "x": 1524000,
+            "y": 508000,
+            "cx": 1778000,
+            "cy": 1778000,
+            "alpha": 12000
+          },
+          {
+            "x": 10160000,
+            "y": 4826000,
+            "cx": 2667000,
+            "cy": 2667000,
+            "alpha": 7000
+          },
+          {
+            "x": 9017000,
+            "y": 4318000,
+            "cx": 1651000,
+            "cy": 1651000,
+            "alpha": 14000
+          }
+        ]
+      }
+    },
+    {
+      "id": "F2",
+      "name": "agenda",
+      "count": 1,
+      "pages": [
+        7
+      ],
+      "skeleton": [
+        "72pt 目录",
+        "24pt CONTENTS (spc 3pt)",
+        "1pt red rule",
+        "3 x (5.5% plate + 4px red top bar + 44pt index + 28pt label)"
+      ],
+      "params": {
+        "heading_box": {
+          "x": 2196577,
+          "y": 2170654,
+          "cx": 3302000,
+          "cy": 1651000
+        },
+        "heading_pt": 72,
+        "subtitle_box": {
+          "x": 2192991,
+          "y": 3752327,
+          "cx": 3302000,
+          "cy": 762000
+        },
+        "subtitle_pt": 24,
+        "subtitle_spc": 300,
+        "rule": {
+          "x": 2700543,
+          "y": 3533672,
+          "cx": 4699000,
+          "cy": 12700,
+          "width_pt": 1,
+          "color": "#C00000"
+        },
+        "rows": [
+          {
+            "plate": {
+              "x": 5240542,
+              "y": 1190513,
+              "cx": 5554457,
+              "cy": 1120588
+            },
+            "bar_y": 1190513
+          },
+          {
+            "plate": {
+              "x": 5240542,
+              "y": 2877054,
+              "cx": 5554457,
+              "cy": 1102584
+            },
+            "bar_y": 2841494
+          },
+          {
+            "plate": {
+              "x": 5240542,
+              "y": 4595792,
+              "cx": 5554457,
+              "cy": 1036320
+            },
+            "bar_y": 4541817
+          }
+        ],
+        "plate_alpha": 5500,
+        "bar_height": 50800,
+        "bar_alpha": 100000,
+        "index_box": {
+          "x": 5367543,
+          "y": 1381013,
+          "cx": 1016000,
+          "cy": 762000
+        },
+        "index_pt": 44,
+        "index_typeface": "Noto Sans SC",
+        "label_pt": 28,
+        "label_color": "#1F2329"
+      }
+    },
+    {
+      "id": "F3",
+      "name": "section-recap",
+      "count": 2,
+      "pages": [
+        8,
+        33
+      ],
+      "skeleton": [
+        "72pt section name (left)",
+        "same 3-row nav as agenda (right)",
+        "current row emphasized"
+      ],
+      "params": {
+        "heading_box": {
+          "x": 2196577,
+          "y": 2170654,
+          "cx": 3302000,
+          "cy": 1651000
+        },
+        "heading_pt": 72,
+        "nav_reuse": "identical to F2 rows",
+        "heading_name_prefix": "!!"
+      }
+    },
+    {
+      "id": "F4",
+      "name": "section-numeral",
+      "count": 1,
+      "pages": [
+        9
+      ],
+      "skeleton": [
+        "5% red plate",
+        "180pt numeral",
+        "60pt section name"
+      ],
+      "params": {
+        "plate": {
+          "x": 7871012,
+          "y": 1778000,
+          "cx": 3302000,
+          "cy": 3048000,
+          "alpha": 5000
+        },
+        "numeral_box": {
+          "x": 7934512,
+          "y": 1778000,
+          "cx": 3175000,
+          "cy": 2667000
+        },
+        "numeral_pt": 180,
+        "numeral_color": "#C00000",
+        "name_box": {
+          "x": 1979000,
+          "y": 2893000,
+          "cx": 7222000,
+          "cy": 1528000
+        },
+        "name_pt": 60
+      }
+    },
+    {
+      "id": "F5",
+      "name": "claim",
+      "count": 5,
+      "pages": [
+        5,
+        6,
+        40,
+        49,
+        51
+      ],
+      "skeleton": [
+        "32pt title",
+        "one block of 24-50pt text",
+        "optional leftBrace",
+        "no figure"
+      ],
+      "params": {
+        "title_anchor": "grid.anchors.title_box",
+        "body_pt": 24,
+        "body_lnSpc_pct": 125,
+        "brace": {
+          "prst": "leftBrace",
+          "example": {
+            "x": 1206500,
+            "y": 3136154,
+            "cx": 427615,
+            "cy": 1189807,
+            "w_pt": 2.25,
+            "source_shape": "左大括号 13",
+            "page": 51
+          }
+        }
+      }
+    },
+    {
+      "id": "F6",
+      "name": "figure-card",
+      "count": 22,
+      "pages": [
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14,
+        22,
+        23,
+        24,
+        27,
+        34,
+        35,
+        37,
+        39,
+        41,
+        44,
+        45,
+        46,
+        47,
+        50
+      ],
+      "skeleton": [
+        "32pt title",
+        "24pt one-line claim at (2.784, 1.55)",
+        "1-3 pictures with the standard shadow"
+      ],
+      "params": {
+        "claim_box": {
+          "x": 2545656,
+          "y": 1419578,
+          "cx": 7553671,
+          "cy": 461665,
+          "note": "canonical one-line claim box; 5 pages share this exact bbox, others vary width"
+        },
+        "common_picture_sizes_in": [
+          [
+            8.909,
+            5.011
+          ],
+          [
+            8.218,
+            4.623
+          ],
+          [
+            9.851,
+            5.541
+          ]
+        ],
+        "shadow": {
+          "blurRad": 292100,
+          "dist": 139700,
+          "dir": 2700000,
+          "color": "#333333",
+          "alpha": 65000,
+          "algn": "tl"
+        },
+        "line": "none",
+        "geom": "rect",
+        "crop": "srcRect only"
+      }
+    },
+    {
+      "id": "F7",
+      "name": "derivation",
+      "count": 10,
+      "pages": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        36,
+        42,
+        43
+      ],
+      "skeleton": [
+        "32pt title",
+        "left text column at x=1.10-1.32",
+        "OMML equations inline",
+        "schematic EMF/3D on the right"
+      ],
+      "params": {
+        "text_left_in": [
+          1.101,
+          1.319
+        ],
+        "math": {
+          "format": "OMML (m:oMath)",
+          "typeface": "Cambria Math",
+          "size_pt": "inherits 24-36"
+        },
+        "eq_counts_by_page": {
+          "15": 12,
+          "16": 33,
+          "17": 8,
+          "18": 9,
+          "19": 15,
+          "20": 18,
+          "21": 11,
+          "36": 9,
+          "42": 24,
+          "43": 45
+        }
+      }
+    },
+    {
+      "id": "F8",
+      "name": "collage",
+      "count": 9,
+      "pages": [
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        38,
+        48
+      ],
+      "skeleton": [
+        "4-9 pictures stacked or tiled",
+        "text reduced to labels",
+        "vertical/horizontal conveyor between pages"
+      ],
+      "params": {
+        "vertical_slots_in": [
+          7.53,
+          2.467,
+          -2.039,
+          -6.61
+        ],
+        "vertical_pitch_in": 4.5,
+        "horizontal_slots_in": [
+          -8.354,
+          2.893,
+          13.461
+        ],
+        "label_bar": {
+          "cx": 4552000,
+          "cy": 462000,
+          "fill": "#FF7C80",
+          "alpha": 78000,
+          "text_pt": 24
+        }
+      }
+    },
+    {
+      "id": "F9",
+      "name": "closing",
+      "count": 1,
+      "pages": [
+        52
+      ],
+      "skeleton": [
+        "72pt 谢谢大家 centred",
+        "nothing else"
+      ],
+      "params": {
+        "box": {
+          "x": 0,
+          "y": 2500000,
+          "cx": 12192000,
+          "cy": 1667000
+        },
+        "pt": 72,
+        "color": "#C00000",
+        "align": "ctr"
+      }
+    }
+  ],
+  "chrome": {
+    "deco_blocks_standard": [
+      {
+        "role": "top-left outer",
+        "x": 0,
+        "y": 0,
+        "cx": 1651000,
+        "cy": 1143000,
+        "alpha": 8000,
+        "pages": 39
+      },
+      {
+        "role": "top-left inner",
+        "x": 317500,
+        "y": 317500,
+        "cx": 889000,
+        "cy": 889000,
+        "alpha": 25000,
+        "pages": 39
+      },
+      {
+        "role": "bottom-right outer",
+        "x": 10668000,
+        "y": 5715000,
+        "cx": 1651000,
+        "cy": 1143000,
+        "alpha": 9000,
+        "pages": 39
+      },
+      {
+        "role": "bottom-right inner",
+        "x": 11049000,
+        "y": 5969000,
+        "cx": 762000,
+        "cy": 762000,
+        "alpha": 30000,
+        "pages": 39
+      }
+    ],
+    "deco_geometry": {
+      "prst": "roundRect",
+      "adj": 0,
+      "effective": "sharp rectangle",
+      "line": "noFill"
+    },
+    "deco_fill": "#C00000 with alpha",
+    "logo": {
+      "part": "ppt/media/image1.png",
+      "px": [
+        1066,
+        1066
+      ],
+      "mode": "RGBA",
+      "bytes": 97406,
+      "x": 53686,
+      "y": 119496,
+      "cx": 823912,
+      "cy": 823912,
+      "in": [
+        0.0587,
+        0.1307,
+        0.901,
+        0.901
+      ],
+      "level": "slide master",
+      "svg_alternate": "ppt/media/image2.svg"
+    },
+    "page_number": {
+      "field": "slidenum",
+      "pt": 18,
+      "align": "r",
+      "box": [
+        11176000,
+        381000,
+        508000,
+        369332
+      ]
+    }
+  },
+  "media_rules": {
+    "count": 139,
+    "total_bytes": 88007069,
+    "total_mb": 83.93,
+    "by_ext": {
+      "png": 116,
+      "emf": 10,
+      "mp4": 6,
+      "svg": 4,
+      "glb": 2,
+      "gif": 1
+    },
+    "median_kb": 20.7,
+    "largest": {
+      "file": "media1.mp4",
+      "kb": 31294.1,
+      "px": [
+        1280,
+        720
+      ],
+      "pages": [
+        10,
+        11
+      ]
+    },
+    "placements": 101,
+    "with_shadow": 82,
+    "with_border": 0,
+    "non_rect_geometry": 0,
+    "cropped_srcRect": 19,
+    "alpha_pngs": 75,
+    "shadow_standard": {
+      "blurRad": 292100,
+      "blur_pt": 23.0,
+      "dist": 139700,
+      "dist_pt": 11.0,
+      "dir": 2700000,
+      "dir_deg": 45,
+      "algn": "tl",
+      "rotWithShape": 0,
+      "color": "#333333",
+      "alpha": 65000
+    },
+    "cover_hist": {
+      "full_bleed_ge_0.90": 0,
+      "half_0.45_0.90": 1,
+      "third_0.20_0.45": 37,
+      "small_0.05_0.20": 54,
+      "tiny_lt_0.05": 9
+    },
+    "preferred_picture_sizes_in": [
+      [
+        8.218,
+        4.623
+      ],
+      [
+        8.909,
+        5.011
+      ],
+      [
+        9.851,
+        5.541
+      ],
+      [
+        4.978,
+        2.8
+      ]
+    ],
+    "vector_policy": "EMF for schematics (10 files, 2.2-4.8 MB), SVG for logo/small glyphs",
+    "video": {
+      "files": 6,
+      "players": [
+        10,
+        11
+      ],
+      "gallery": [
+        38
+      ]
+    },
+    "conveyor": {
+      "horizontal_slots_in": [
+        -8.354,
+        2.893,
+        13.461
+      ],
+      "horizontal_pitch_in": [
+        11.247,
+        10.568
+      ],
+      "vertical_slots_in": [
+        7.53,
+        2.467,
+        -2.039,
+        -6.61
+      ],
+      "vertical_pitch_in": 4.5
+    }
+  },
+  "motion_rules": {
+    "transition": {
+      "type": "p159:morph",
+      "option": "byObject",
+      "spd": "med",
+      "p14_dur_default": null,
+      "p14_dur_exceptions": {
+        "21": 700
+      },
+      "missing_spd_pages": [
+        18
+      ],
+      "fallback": "p:fade",
+      "count": 52,
+      "wrapped_in": "mc:AlternateContent/mc:Choice[Requires=p159]",
+      "no_advTm": true
+    },
+    "in_slide_timing": {
+      "pages": [
+        6,
+        10,
+        11,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        36,
+        38,
+        39,
+        43,
+        44
+      ],
+      "preset_triples": {
+        "entr/10/0": "Fade",
+        "entr/22/4": "Wipe down",
+        "entr/22/1": "Wipe up",
+        "entr/22/2": "Wipe right",
+        "entr/22/8": "Wipe left",
+        "entr/1/0": "Appear",
+        "entr/2/2": "Fly In",
+        "entr/2/4": "Fly In",
+        "mediacall/1/0": "media play",
+        "mediacall/2/0": "media pause"
+      },
+      "durations_ms": {
+        "fade": 500,
+        "wipe_down": 500,
+        "wipe_down_short": 200,
+        "wipe_up_long": 700,
+        "set_node": 1
+      },
+      "max_nodes_page": {
+        "page": 38,
+        "nodes": 65,
+        "clicks": 6
+      },
+      "no_emphasis_no_exit_no_path": true,
+      "orphan_targets": {
+        "20": [
+          "50"
+        ]
+      }
+    },
+    "morph_pairing": {
+      "rule": "p:cNvPr@name exact match between consecutive slides; names starting with '!!' are excluded",
+      "transitions": 51,
+      "total_pairs": 396,
+      "moved_pairs": 85,
+      "continue_objects": 92,
+      "span_ge_3": 39,
+      "span_ge_10": 11,
+      "bangbang_objects": [
+        {
+          "pages": [
+            7,
+            8,
+            33
+          ],
+          "name": "!!AutoShape 10",
+          "why": "72pt section name must not interpolate with TOC row"
+        },
+        {
+          "pages": [
+            11,
+            12,
+            13,
+            14,
+            22
+          ],
+          "name": "!!Stage3",
+          "why": "poster crop must hard-cut"
+        }
+      ],
+      "hazard_example": {
+        "pair": [
+          6,
+          7
+        ],
+        "name": "AutoShape 5",
+        "dx_in": -9.685,
+        "scale": 4.33
+      },
+      "signature_example": {
+        "pair": [
+          1,
+          2
+        ],
+        "items": [
+          {
+            "name": "AutoShape 2",
+            "from": [
+              -0.556,
+              -0.694
+            ],
+            "to": [
+              0.0,
+              0.0
+            ],
+            "scale": 0.591
+          },
+          {
+            "name": "AutoShape 3",
+            "from": [
+              1.667,
+              0.556
+            ],
+            "to": [
+              0.347,
+              0.347
+            ],
+            "scale": 0.5
+          },
+          {
+            "name": "AutoShape 5",
+            "from": [
+              11.111,
+              5.278
+            ],
+            "to": [
+              12.083,
+              6.528
+            ],
+            "scale": 0.286
+          }
+        ]
+      },
+      "resized_pairs": 62
+    },
+    "off_canvas": {
+      "count": 29,
+      "directions": {
+        "right": [
+          13.46,
+          13.6,
+          19.57
+        ],
+        "left": [
+          -1.015,
+          -2.186,
+          -6.34,
+          -8.354
+        ],
+        "below": [
+          7.53,
+          10.64
+        ],
+        "above": [
+          -2.039,
+          -3.19,
+          -3.7,
+          -4.72,
+          -5.39,
+          -6.61
+        ]
+      }
+    }
+  },
+  "do": [
+    {
+      "id": "D1",
+      "rule": "use exactly one accent colour (#C00000) on a white field",
+      "evidence": "320 occurrences vs 104 for the runner-up",
+      "pages": "all"
+    },
+    {
+      "id": "D2",
+      "rule": "put four translucent red blocks in the corners; alpha 6-30%, inverse to size",
+      "evidence": "39 pages share identical EMU",
+      "pages": "2-51"
+    },
+    {
+      "id": "D3",
+      "rule": "align slide title and page number on the same horizontal band (~0.42 in)",
+      "evidence": "0.428 vs 0.417 in, 39/51 pages",
+      "pages": "all"
+    },
+    {
+      "id": "D4",
+      "rule": "zero text-frame insets (lIns=tIns=rIns=bIns=0) so coordinates are visual coordinates",
+      "evidence": "title/body boxes",
+      "pages": "39"
+    },
+    {
+      "id": "D5",
+      "rule": "one shadow recipe for every picture: blur 23pt, dist 11pt, 45deg, #333333@65%",
+      "evidence": "82/101 placements",
+      "pages": "2-50"
+    },
+    {
+      "id": "D6",
+      "rule": "keep the text column to 7.222 in (54% of width) and let figures live in the right 45%",
+      "evidence": "39 title boxes end at x=10.006",
+      "pages": "content pages"
+    },
+    {
+      "id": "D7",
+      "rule": "one idea per slide: median 28 visible characters per slide",
+      "evidence": "per_slide stats",
+      "pages": "all"
+    },
+    {
+      "id": "D8",
+      "rule": "set latin/ea/sym to the same family (微软雅黑) for mixed CJK-Latin text",
+      "evidence": "84/102 runs",
+      "pages": "all"
+    },
+    {
+      "id": "D9",
+      "rule": "use a 180pt numeral with a 5% plate as a chapter break; nothing else on the page",
+      "evidence": "p9 has 9 shapes total",
+      "pages": "9"
+    },
+    {
+      "id": "D10",
+      "rule": "1pt hairlines only (#C00000), never thicker separators",
+      "evidence": "8 hairlines w=12700",
+      "pages": "2-6, 7"
+    },
+    {
+      "id": "D11",
+      "rule": "reuse the identical nav block for agenda and section pages",
+      "evidence": "x/cx identical on p7/p8/p33",
+      "pages": "7, 8, 33"
+    },
+    {
+      "id": "D12",
+      "rule": "give every page a slidenum field, right aligned at x=12.222",
+      "evidence": "51/52 pages",
+      "pages": "2-52"
+    },
+    {
+      "id": "D13",
+      "rule": "use morph on every transition so the corner blocks drift between pages",
+      "evidence": "52/52 morph byObject",
+      "pages": "all"
+    },
+    {
+      "id": "D14",
+      "rule": "pre-register off-canvas parking slots (+-10.6 in horizontal, +-4.5 in vertical) for entrance/exit",
+      "evidence": "29 off-canvas shapes",
+      "pages": "2-4, 25-32"
+    },
+    {
+      "id": "D15",
+      "rule": "add '!!' to any object that must not interpolate",
+      "evidence": "8 objects",
+      "pages": "7, 8, 33, 11-14, 22"
+    },
+    {
+      "id": "D16",
+      "rule": "keep equations as real OMML, not pictures",
+      "evidence": "45 oMath on p43",
+      "pages": "15-21, 36, 42, 43"
+    },
+    {
+      "id": "D17",
+      "rule": "animate only entrance effects, 500 ms, one click per idea group",
+      "evidence": "36 fades at 500 ms",
+      "pages": "6-44"
+    },
+    {
+      "id": "D18",
+      "rule": "put a 4px solid red bar on top of each TOC plate",
+      "evidence": "h=50800 EMU bars",
+      "pages": "7, 8, 33"
+    }
+  ],
+  "dont": [
+    {
+      "id": "X1",
+      "rule": "don't let auto-generated shape names drive morph across chapters",
+      "evidence": "p6->p7 AutoShape 5 flies 9.685 in and scales 4.33x",
+      "pages": "6-7, 1-2"
+    },
+    {
+      "id": "X2",
+      "rule": "don't lay a 40pt black quote band over charts",
+      "evidence": "p39 band 8.2x1.447 in over scatter; p44 band 10.211x1.447 over 4 charts",
+      "pages": "39, 44"
+    },
+    {
+      "id": "X3",
+      "rule": "don't exceed ~100 visible characters on one slide",
+      "evidence": "p48 134 chars + 7 images; p22 105",
+      "pages": "48, 22, 47"
+    },
+    {
+      "id": "X4",
+      "rule": "don't drop below 18pt for projected text",
+      "evidence": "p43 10.5pt, p48 12/14pt",
+      "pages": "43, 48"
+    },
+    {
+      "id": "X5",
+      "rule": "don't use 2.96:1 or 1.84:1 contrast text",
+      "evidence": "#5B9BD5 on white 2.96; accent5 tint 1.84",
+      "pages": "38, 25-29"
+    },
+    {
+      "id": "X6",
+      "rule": "don't stack 65 animation nodes on one slide",
+      "evidence": "p38: 6 clicks + 7 after-effects for 5 videos",
+      "pages": "38"
+    },
+    {
+      "id": "X7",
+      "rule": "don't leave orphaned animation targets",
+      "evidence": "p20 spid=50 points to a deleted shape (1 dead step)",
+      "pages": "20"
+    },
+    {
+      "id": "X8",
+      "rule": "don't ship a 3D model squeezed to 70199 EMU height",
+      "evidence": "p15-18 am3d frames cy=70199",
+      "pages": "15-18"
+    },
+    {
+      "id": "X9",
+      "rule": "don't mix explicit white backgrounds with inherited ones",
+      "evidence": "8 slides restate FFFFFF, 44 inherit",
+      "pages": "various"
+    },
+    {
+      "id": "X10",
+      "rule": "don't hand-nudge repeated rows",
+      "evidence": "TOC plates 1.225/1.206/1.133 in, bars off by 0.039/0.059 in",
+      "pages": "7"
+    },
+    {
+      "id": "X11",
+      "rule": "don't rely on a font that is not embedded (Noto Sans SC)",
+      "evidence": "9 TOC numerals fall back on machines without it",
+      "pages": "7, 8, 33"
+    },
+    {
+      "id": "X12",
+      "rule": "don't use reverse-ordered gradient stops",
+      "evidence": "gs pos 56000 before 31000",
+      "pages": "43"
+    },
+    {
+      "id": "X13",
+      "rule": "don't place pictures at 117-165 ppi for projection",
+      "evidence": "image7.emf 1439px over 8.727 in",
+      "pages": "13, 14, 23"
+    },
+    {
+      "id": "X14",
+      "rule": "don't reuse one shape name for three shapes on a page",
+      "evidence": "AutoShape 10 x3 on p7",
+      "pages": "7"
+    },
+    {
+      "id": "X15",
+      "rule": "don't leave objects parked inside the visible edge band",
+      "evidence": "p32 x=13.6/19.57, p46 x=-6.34",
+      "pages": "32, 46"
+    },
+    {
+      "id": "X16",
+      "rule": "don't omit a page number on the cover if the rest has one",
+      "evidence": "51/52 have slidenum",
+      "pages": "1"
+    }
+  ]
+}

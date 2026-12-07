@@ -1,0 +1,5319 @@
+{
+ "schema_version": 1,
+ "title": "acadeck OOXML slide-transition vocabulary (PowerPoint gallery)",
+ "what_this_is": "All 48 PowerPoint gallery transitions with the exact element/namespace/attributes each one needs, plus the ISO coverage statement: only 21 of them live in ISO/IEC 29500 CT_SlideTransition, the rest are p14/p15/p159 extensions.",
+ "generated_by": "skills/acadeck/scripts/build_vocab.py",
+ "generated_from": {
+  "registry": "C:\\Users\\ernes\\.dsh\\skills\\ppt-master\\scripts\\pptx_transitions.py:73 (_TRANSITION_SPECS)",
+  "gallery": "C:\\Users\\ernes\\.dsh\\skills\\ppt-master\\scripts\\pptx_transitions.py:385 (_TRANSITION_KEYS_BY_CATEGORY)",
+  "option_contract": "C:\\Users\\ernes\\.dsh\\skills\\ppt-master\\scripts\\pptx_transitions.py:508 (_TRANSITION_EFFECT_OPTIONS)",
+  "registry_build": "C:\\Users\\ernes\\.dsh\\skills\\ppt-master\\scripts\\pptx_transitions.py:816 (NATIVE_TRANSITIONS + 48-row guard)",
+  "deck": "D:\\Work\\CUPT\\.recon\\pt\\ppt\\slides"
+ },
+ "counts": {
+  "total": 48,
+  "by_gallery": {
+   "subtle": 12,
+   "exciting": 29,
+   "dynamic_content": 7
+  },
+  "by_namespace": {
+   "p": 16,
+   "p14": 20,
+   "p15": 11,
+   "p159": 1
+  },
+  "iso_standard": 16,
+  "extension": 32,
+  "with_name_zh": 48
+ },
+ "confidence_policy": {
+  "record_level": "'verified' = gallery membership, namespace, element, attributes and option contract all come from pptx_transitions.py; xml_skeleton is generated from the same _effect_spec() call the writer uses.",
+  "field_level": "name_zh is 'inferred' (or null); observable is 'inferred'.",
+  "default_duration": "default_duration is the generator default (0.4 s) from DEFAULT_TRANSITION_DURATION, not a PowerPoint per-effect value. PowerPoint itself writes the duration as p14:dur in ms when the user changes it (observed: 700 on deck slide21)."
+ },
+ "iso_standard": {
+  "spec": "ISO/IEC 29500-4:2016 pml.xsd CT_SlideTransition (choice of 21 elements)",
+  "element_count": 21,
+  "elements": [
+   "blinds",
+   "checker",
+   "circle",
+   "dissolve",
+   "comb",
+   "cover",
+   "cut",
+   "diamond",
+   "fade",
+   "newsflash",
+   "plus",
+   "pull",
+   "push",
+   "random",
+   "randomBar",
+   "split",
+   "strips",
+   "wedge",
+   "wheel",
+   "wipe",
+   "zoom"
+  ],
+  "gallery_keys_using_iso_element": [
+   "fade",
+   "push",
+   "wipe",
+   "split",
+   "cut",
+   "random_bars",
+   "shape",
+   "uncover",
+   "cover",
+   "dissolve",
+   "checkerboard",
+   "blinds",
+   "clock",
+   "box",
+   "comb",
+   "random"
+  ],
+  "elements_reachable_from_gallery": [
+   "blinds",
+   "checker",
+   "circle",
+   "comb",
+   "cover",
+   "cut",
+   "diamond",
+   "dissolve",
+   "fade",
+   "plus",
+   "pull",
+   "push",
+   "random",
+   "randomBar",
+   "split",
+   "wedge",
+   "wheel",
+   "wipe",
+   "zoom"
+  ],
+  "elements_not_reachable_from_gallery": [
+   "newsflash",
+   "strips"
+  ],
+  "note": "circle/diamond/plus are reached through shape's effect_options.shape, wheel and wedge through clock's effect_options.style; p:strips and p:newsflash are not produced by any gallery key (legacy inputs 'strips' and 'newsflash' normalize to wipe and p14:flash)."
+ },
+ "option_encoding_conventions": {
+  "statement": "No transition in the gallery encodes direction as a number. Direction/orientation/style options serialize as ISO/extension token attributes (dir=r|u|d|l|lu|ru|ld|rd, dir=vert for orientation, prst=..., invX=1); booleans serialize as attribute=\"1\" or as the attribute being absent. The only numeric option values anywhere in this file are p:wheel/@spokes (integer spoke count) and the p14:dur duration in milliseconds.",
+  "null_means_removed": "In option_encoding.values a null attribute value means the attribute is omitted and the pml.xsd default applies: CT_SideDirectionTransition/@dir defaults to 'l' (p:push, p:wipe), CT_CornerDirectionTransition/@dir to 'lu' (p:cover, p:pull), CT_InOutTransition/@dir to 'out' (p:zoom), CT_OrientationTransition/@dir to 'horz' (p:blinds, p:checker, p:comb, p:randomBar), CT_SplitTransition/@orient to 'horz' and @dir to 'out'. That is why 'left'/'vertical'/'horizontal' appear as null.",
+  "morph_special_case": "The authoring option is called morph_by (values object/word/character) but the wire attribute is p159:morph/@option (byObject/byWord/byChar). Never write morph_by=... into XML."
+ },
+ "skeleton_convention": "xml_skeleton is a standalone fragment. Direct ISO effects are one p:transition with spd=\"med\" and a single element child. Extension effects are wrapped in mc:AlternateContent/mc:Choice[Requires=<prefix>] with a p:fade mc:Fallback, which is exactly how PowerPoint writes them when the slide must stay readable in older clients.",
+ "deck_evidence": {
+  "path": "D:\\Work\\CUPT\\.recon\\pt\\ppt\\slides",
+  "slide_count": 52,
+  "slides_with_timing": 16,
+  "slides_with_object_animation": 14,
+  "slides_with_p159_morph": 52,
+  "slides_with_mc_alternatecontent": 52,
+  "slides_with_bldlst": 13,
+  "transition_attr_forms": {
+   "": 2,
+   "spd=\"med\"": 101,
+   "spd=\"med\" xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" p14:dur=\"700\"": 1
+  },
+  "transition_markup": {
+   "morph": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:p159=\"http://schemas.microsoft.com/office/powerpoint/2015/09/main\"><mc:Choice Requires=\"p159\"><p:transition spd=\"med\"><p159:morph option=\"byObject\"/></p:transition></mc:Choice><mc:Fallback xmlns=\"\"><p:transition spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>"
+  },
+  "triples": {
+   "entr|1|0": {
+    "count": 5,
+    "slides": [
+     "slide24.xml",
+     "slide43.xml"
+    ],
+    "filters": {}
+   },
+   "entr|2|2": {
+    "count": 3,
+    "slides": [
+     "slide36.xml",
+     "slide39.xml",
+     "slide44.xml"
+    ],
+    "filters": {}
+   },
+   "entr|2|4": {
+    "count": 2,
+    "slides": [
+     "slide36.xml"
+    ],
+    "filters": {}
+   },
+   "entr|10|0": {
+    "count": 36,
+    "slides": [
+     "slide15.xml",
+     "slide16.xml",
+     "slide17.xml",
+     "slide18.xml",
+     "slide19.xml",
+     "slide20.xml",
+     "slide21.xml",
+     "slide38.xml"
+    ],
+    "filters": {
+     "fade": 36
+    }
+   },
+   "entr|22|1": {
+    "count": 3,
+    "slides": [
+     "slide16.xml",
+     "slide20.xml"
+    ],
+    "filters": {
+     "wipe(up)": 3
+    }
+   },
+   "entr|22|2": {
+    "count": 2,
+    "slides": [
+     "slide20.xml"
+    ],
+    "filters": {
+     "wipe(right)": 2
+    }
+   },
+   "entr|22|4": {
+    "count": 6,
+    "slides": [
+     "slide6.xml",
+     "slide16.xml"
+    ],
+    "filters": {
+     "wipe(down)": 6
+    }
+   },
+   "entr|22|8": {
+    "count": 1,
+    "slides": [
+     "slide19.xml"
+    ],
+    "filters": {
+     "wipe(left)": 1
+    }
+   }
+  },
+  "filters": {
+   "fade": 36,
+   "wipe(down)": 6,
+   "wipe(left)": 1,
+   "wipe(right)": 2,
+   "wipe(up)": 3
+  },
+  "media_calls": {
+   "1/0": 7,
+   "2/0": 7
+  }
+ },
+ "compatibility_aliases": {
+  "circle": {
+   "canonical": "shape",
+   "implied_effect_options": {
+    "shape": "circle"
+   }
+  },
+  "diamond": {
+   "canonical": "shape",
+   "implied_effect_options": {
+    "shape": "diamond"
+   }
+  },
+  "newsflash": {
+   "canonical": "flash",
+   "implied_effect_options": {}
+  },
+  "plus": {
+   "canonical": "shape",
+   "implied_effect_options": {
+    "shape": "plus"
+   }
+  },
+  "pull": {
+   "canonical": "uncover",
+   "implied_effect_options": {}
+  },
+  "strips": {
+   "canonical": "wipe",
+   "implied_effect_options": {
+    "direction": "right"
+   }
+  },
+  "wedge": {
+   "canonical": "clock",
+   "implied_effect_options": {
+    "style": "wedge"
+   }
+  },
+  "wheel": {
+   "canonical": "clock",
+   "implied_effect_options": {
+    "style": "clockwise"
+   }
+  }
+ },
+ "transitions": [
+  {
+   "key": "morph",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 1,
+   "namespace": "p159",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2015/09/main",
+   "spd": "med",
+   "element": "morph",
+   "attrs": {
+    "option": "byObject"
+   },
+   "name_en": "Morph",
+   "name_zh": "变形",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "morph_by": {
+     "type": "enum",
+     "default": "object",
+     "values": [
+      "object",
+      "word",
+      "character"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "morph_by": "object"
+     },
+     "namespace": "p159",
+     "element": "morph",
+     "attrs": {
+      "option": "byObject"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "morph_by": "word"
+     },
+     "namespace": "p159",
+     "element": "morph",
+     "attrs": {
+      "option": "byWord"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "morph_by": "character"
+     },
+     "namespace": "p159",
+     "element": "morph",
+     "attrs": {
+      "option": "byChar"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p159=\"http://schemas.microsoft.com/office/powerpoint/2015/09/main\" Requires=\"p159\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p159:morph option=\"byObject\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "上一页中同名对象平滑移动/变形到本页位置，其他元素交叉淡化。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:143 (_TRANSITION_SPECS['morph']); gallery=subtle@385 order 1; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :509; deck: 52/52 slides",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "morph_by": {
+     "type": "enum",
+     "default": "object",
+     "wire": "attribute",
+     "wire_name": "option",
+     "encoding": "token",
+     "values": {
+      "object": {
+       "option": "byObject"
+      },
+      "word": {
+       "option": "byWord"
+      },
+      "character": {
+       "option": "byChar"
+      }
+     }
+    }
+   },
+   "deck_conformance": {
+    "source": "D:\\Work\\CUPT\\.recon\\pt\\ppt\\slides (first slide using this effect)",
+    "deck_markup": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:p159=\"http://schemas.microsoft.com/office/powerpoint/2015/09/main\"><mc:Choice Requires=\"p159\"><p:transition spd=\"med\"><p159:morph option=\"byObject\"/></p:transition></mc:Choice><mc:Fallback xmlns=\"\"><p:transition spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+    "wrapper_matches": "AlternateContent/Choice[Requires]/p:transition",
+    "element_matches": true,
+    "prefix_matches": true,
+    "attrs_match": true,
+    "fallback_matches": true,
+    "observed": {
+     "prefix": "p159",
+     "element": "morph",
+     "attrs": {
+      "option": "byObject"
+     },
+     "fallback_element": "fade"
+    }
+   },
+   "note": "参考 deck 的全部 52 页都用它；p159 命名空间，必须包在 mc:AlternateContent/mc:Choice 里并给 p:fade 兜底。",
+   "observed_duration_ms": 700,
+   "observed_duration_source": "deck slide21.xml: <p:transition spd=\"med\" xmlns:p14=\"...\" p14:dur=\"700\">"
+  },
+  {
+   "key": "fade",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 2,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "fade",
+   "attrs": {},
+   "name_en": "Fade",
+   "name_zh": "淡出",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:fade",
+   "iso_elements_reachable": [
+    "fade"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "style": {
+     "type": "enum",
+     "default": "smoothly",
+     "values": [
+      "smoothly",
+      "through_black"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "style": "smoothly"
+     },
+     "namespace": "p",
+     "element": "fade",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "style": "through_black"
+     },
+     "namespace": "p",
+     "element": "fade",
+     "attrs": {
+      "thruBlk": "1"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "上一页整体淡出、本页整体淡入（可配置经黑场）。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:75 (_TRANSITION_SPECS['fade']); gallery=subtle@385 order 2; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :520; ISO element p:fade in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "style": {
+     "type": "enum",
+     "default": "smoothly",
+     "wire": "attribute",
+     "wire_name": "thruBlk",
+     "encoding": "token",
+     "values": {
+      "smoothly": {
+       "thruBlk": null
+      },
+      "through_black": {
+       "thruBlk": "1"
+      }
+     }
+    }
+   },
+   "note": "唯一被 ISO 与所有扩展命名空间共用的兜底效果（mc:Fallback 里写它）。"
+  },
+  {
+   "key": "push",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 3,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "push",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Push",
+   "name_zh": "推送",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:push",
+   "iso_elements_reachable": [
+    "push"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p",
+     "element": "push",
+     "attrs": {
+      "dir": "l"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p",
+     "element": "push",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "up"
+     },
+     "namespace": "p",
+     "element": "push",
+     "attrs": {
+      "dir": "u"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "down"
+     },
+     "namespace": "p",
+     "element": "push",
+     "attrs": {
+      "dir": "d"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:push dir=\"r\"/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "本页像被推入一样从一侧滑入，上一页同步被推走。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:80 (_TRANSITION_SPECS['push']); gallery=subtle@385 order 3; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :527; ISO element p:push in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": "l"
+      },
+      "right": {
+       "dir": "r"
+      },
+      "up": {
+       "dir": "u"
+      },
+      "down": {
+       "dir": "d"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "wipe",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 4,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "wipe",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Wipe",
+   "name_zh": "擦除",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:wipe",
+   "iso_elements_reachable": [
+    "wipe"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p",
+     "element": "wipe",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p",
+     "element": "wipe",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "up"
+     },
+     "namespace": "p",
+     "element": "wipe",
+     "attrs": {
+      "dir": "u"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "down"
+     },
+     "namespace": "p",
+     "element": "wipe",
+     "attrs": {
+      "dir": "d"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:wipe dir=\"r\"/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "本页沿一条直线边界擦入。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:85 (_TRANSITION_SPECS['wipe']); gallery=subtle@385 order 4; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :534; ISO element p:wipe in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": null
+      },
+      "right": {
+       "dir": "r"
+      },
+      "up": {
+       "dir": "u"
+      },
+      "down": {
+       "dir": "d"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "split",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 5,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "split",
+   "attrs": {},
+   "name_en": "Split",
+   "name_zh": "分割",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:split",
+   "iso_elements_reachable": [
+    "split"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "orientation": {
+     "type": "enum",
+     "default": "horizontal",
+     "values": [
+      "horizontal",
+      "vertical"
+     ]
+    },
+    "direction": {
+     "type": "enum",
+     "default": "out",
+     "values": [
+      "in",
+      "out"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "orientation": "horizontal",
+      "direction": "in"
+     },
+     "namespace": "p",
+     "element": "split",
+     "attrs": {
+      "dir": "in"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "orientation": "horizontal",
+      "direction": "out"
+     },
+     "namespace": "p",
+     "element": "split",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "orientation": "vertical",
+      "direction": "in"
+     },
+     "namespace": "p",
+     "element": "split",
+     "attrs": {
+      "orient": "vert",
+      "dir": "in"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "orientation": "vertical",
+      "direction": "out"
+     },
+     "namespace": "p",
+     "element": "split",
+     "attrs": {
+      "orient": "vert"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:split/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "本页从中间向两侧分开展开。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:90 (_TRANSITION_SPECS['split']); gallery=subtle@385 order 5; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :537; ISO element p:split in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "orientation": {
+     "type": "enum",
+     "default": "horizontal",
+     "wire": "attribute",
+     "wire_name": "orient",
+     "encoding": "token",
+     "values": {
+      "horizontal": {
+       "orient": null
+      },
+      "vertical": {
+       "orient": "vert"
+      }
+     }
+    },
+    "direction": {
+     "type": "enum",
+     "default": "out",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "in": {
+       "dir": "in"
+      },
+      "out": {
+       "dir": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "reveal",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 6,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "reveal",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Reveal",
+   "name_zh": "显示",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    },
+    "through_black": {
+     "type": "boolean",
+     "default": false,
+     "values": [
+      false,
+      true
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left",
+      "through_black": false
+     },
+     "namespace": "p14",
+     "element": "reveal",
+     "attrs": {},
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "left",
+      "through_black": true
+     },
+     "namespace": "p14",
+     "element": "reveal",
+     "attrs": {
+      "thruBlk": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right",
+      "through_black": false
+     },
+     "namespace": "p14",
+     "element": "reveal",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right",
+      "through_black": true
+     },
+     "namespace": "p14",
+     "element": "reveal",
+     "attrs": {
+      "dir": "r",
+      "thruBlk": "1"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:reveal dir=\"r\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "本页从一侧被「揭开」，像掀开盖住画面的纸。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:150 (_TRANSITION_SPECS['reveal']); gallery=subtle@385 order 6; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :549",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": null
+      },
+      "right": {
+       "dir": "r"
+      }
+     }
+    },
+    "through_black": {
+     "type": "boolean",
+     "default": false,
+     "wire": "attribute",
+     "wire_name": "thruBlk",
+     "encoding": "boolean",
+     "values": {
+      "false": {
+       "thruBlk": null
+      },
+      "true": {
+       "thruBlk": "1"
+      }
+     }
+    }
+   },
+   "note": "p14:reveal；与 ISO 的 wipe/pull 不同，属扩展命名空间。"
+  },
+  {
+   "key": "cut",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 7,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "cut",
+   "attrs": {},
+   "name_en": "Cut",
+   "name_zh": "切出",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:cut",
+   "iso_elements_reachable": [
+    "cut"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "through_black": {
+     "type": "boolean",
+     "default": false,
+     "values": [
+      false,
+      true
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "through_black": false
+     },
+     "namespace": "p",
+     "element": "cut",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "through_black": true
+     },
+     "namespace": "p",
+     "element": "cut",
+     "attrs": {
+      "thruBlk": "1"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:cut/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "本页瞬间切换，无过渡。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:120 (_TRANSITION_SPECS['cut']); gallery=subtle@385 order 7; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :557; ISO element p:cut in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "through_black": {
+     "type": "boolean",
+     "default": false,
+     "wire": "attribute",
+     "wire_name": "thruBlk",
+     "encoding": "boolean",
+     "values": {
+      "false": {
+       "thruBlk": null
+      },
+      "true": {
+       "thruBlk": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "random_bars",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 8,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "randomBar",
+   "attrs": {
+    "dir": "vert"
+   },
+   "name_en": "Random Bars",
+   "name_zh": "随机线条",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:randomBar",
+   "iso_elements_reachable": [
+    "randomBar"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "orientation": {
+     "type": "enum",
+     "default": "vertical",
+     "values": [
+      "horizontal",
+      "vertical"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "orientation": "horizontal"
+     },
+     "namespace": "p",
+     "element": "randomBar",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "orientation": "vertical"
+     },
+     "namespace": "p",
+     "element": "randomBar",
+     "attrs": {
+      "dir": "vert"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:randomBar dir=\"vert\"/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "以随机条带逐条替换画面。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:130 (_TRANSITION_SPECS['random_bars']); gallery=subtle@385 order 8; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :567; ISO element p:randomBar in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "orientation": {
+     "type": "enum",
+     "default": "vertical",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "horizontal": {
+       "dir": null
+      },
+      "vertical": {
+       "dir": "vert"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "shape",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 9,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "circle",
+   "attrs": {},
+   "name_en": "Shape",
+   "name_zh": "形状",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:circle",
+   "iso_elements_reachable": [
+    "circle",
+    "diamond",
+    "plus"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "shape": {
+     "type": "enum",
+     "default": "circle",
+     "values": [
+      "circle",
+      "diamond",
+      "plus"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "shape": "circle"
+     },
+     "namespace": "p",
+     "element": "circle",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "shape": "diamond"
+     },
+     "namespace": "p",
+     "element": "diamond",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "shape": "plus"
+     },
+     "namespace": "p",
+     "element": "plus",
+     "attrs": {},
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:circle/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "本页以圆形/菱形/十字形遮罩扩张显现。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:157 (_TRANSITION_SPECS['shape']); gallery=subtle@385 order 9; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :574; ISO element p:circle in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "shape": {
+     "type": "enum",
+     "default": "circle",
+     "wire": "attribute",
+     "wire_name": [],
+     "encoding": "token",
+     "values": {
+      "circle": {
+       "element": "circle"
+      },
+      "diamond": {
+       "element": "diamond"
+      },
+      "plus": {
+       "element": "plus"
+      }
+     }
+    }
+   },
+   "note": "同一个键通过 effect_options.shape 切换 p:circle / p:diamond / p:plus 三个 ISO 元素。"
+  },
+  {
+   "key": "uncover",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 10,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "pull",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Uncover",
+   "name_zh": "揭开",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:pull",
+   "iso_elements_reachable": [
+    "pull"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right",
+      "up",
+      "down",
+      "up_left",
+      "up_right",
+      "down_left",
+      "down_right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p",
+     "element": "pull",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p",
+     "element": "pull",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "up"
+     },
+     "namespace": "p",
+     "element": "pull",
+     "attrs": {
+      "dir": "u"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "down"
+     },
+     "namespace": "p",
+     "element": "pull",
+     "attrs": {
+      "dir": "d"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "up_left"
+     },
+     "namespace": "p",
+     "element": "pull",
+     "attrs": {
+      "dir": "lu"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "up_right"
+     },
+     "namespace": "p",
+     "element": "pull",
+     "attrs": {
+      "dir": "ru"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "down_left"
+     },
+     "namespace": "p",
+     "element": "pull",
+     "attrs": {
+      "dir": "ld"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "down_right"
+     },
+     "namespace": "p",
+     "element": "pull",
+     "attrs": {
+      "dir": "rd"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:pull dir=\"r\"/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "上一页像被抽走一样向一侧移出，露出本页。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:162 (_TRANSITION_SPECS['uncover']); gallery=subtle@385 order 10; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :584; ISO element p:pull in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": null
+      },
+      "right": {
+       "dir": "r"
+      },
+      "up": {
+       "dir": "u"
+      },
+      "down": {
+       "dir": "d"
+      },
+      "up_left": {
+       "dir": "lu"
+      },
+      "up_right": {
+       "dir": "ru"
+      },
+      "down_left": {
+       "dir": "ld"
+      },
+      "down_right": {
+       "dir": "rd"
+      }
+     }
+    }
+   },
+   "note": "p:pull（ISO），中文界面叫「揭开」。"
+  },
+  {
+   "key": "cover",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 11,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "cover",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Cover",
+   "name_zh": "覆盖",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:cover",
+   "iso_elements_reachable": [
+    "cover"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right",
+      "up",
+      "down",
+      "up_left",
+      "up_right",
+      "down_left",
+      "down_right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p",
+     "element": "cover",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p",
+     "element": "cover",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "up"
+     },
+     "namespace": "p",
+     "element": "cover",
+     "attrs": {
+      "dir": "u"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "down"
+     },
+     "namespace": "p",
+     "element": "cover",
+     "attrs": {
+      "dir": "d"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "up_left"
+     },
+     "namespace": "p",
+     "element": "cover",
+     "attrs": {
+      "dir": "lu"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "up_right"
+     },
+     "namespace": "p",
+     "element": "cover",
+     "attrs": {
+      "dir": "ru"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "down_left"
+     },
+     "namespace": "p",
+     "element": "cover",
+     "attrs": {
+      "dir": "ld"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "down_right"
+     },
+     "namespace": "p",
+     "element": "cover",
+     "attrs": {
+      "dir": "rd"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:cover dir=\"r\"/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "本页像盖板一样从一侧盖住上一页。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:95 (_TRANSITION_SPECS['cover']); gallery=subtle@385 order 11; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :587; ISO element p:cover in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": null
+      },
+      "right": {
+       "dir": "r"
+      },
+      "up": {
+       "dir": "u"
+      },
+      "down": {
+       "dir": "d"
+      },
+      "up_left": {
+       "dir": "lu"
+      },
+      "up_right": {
+       "dir": "ru"
+      },
+      "down_left": {
+       "dir": "ld"
+      },
+      "down_right": {
+       "dir": "rd"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "flash",
+   "gallery": "subtle",
+   "gallery_zh": "细微",
+   "gallery_order": 12,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "flash",
+   "attrs": {},
+   "name_en": "Flash",
+   "name_zh": "闪烁",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {},
+   "option_variants": [
+    {
+     "effect_options": {},
+     "namespace": "p14",
+     "element": "flash",
+     "attrs": {},
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:flash/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "白闪一下完成切换。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:167 (_TRANSITION_SPECS['flash']); gallery=subtle@385 order 12; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {},
+   "note": "p14:flash；ISO 的 p:newsflash 是早期等价物，本仓库不产出 p:newsflash。"
+  },
+  {
+   "key": "fall_over",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 1,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "fallOver",
+    "invX": "1"
+   },
+   "name_en": "Fall Over",
+   "name_zh": "坠落",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "fallOver"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "fallOver",
+      "invX": "1"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"fallOver\" invX=\"1\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「坠落」切换：Fall Over 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:175 (_TRANSITION_SPECS['fall_over']); gallery=exciting@385 order 1; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :590",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "invX",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "invX": null
+      },
+      "right": {
+       "invX": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "drape",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 2,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "drape",
+    "invX": "1"
+   },
+   "name_en": "Drape",
+   "name_zh": "垂帘",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "drape"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "drape",
+      "invX": "1"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"drape\" invX=\"1\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「垂帘」切换：Drape 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:182 (_TRANSITION_SPECS['drape']); gallery=exciting@385 order 2; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :597",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "invX",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "invX": null
+      },
+      "right": {
+       "invX": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "curtains",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 3,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "curtains"
+   },
+   "name_en": "Curtains",
+   "name_zh": "窗帘",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {},
+   "option_variants": [
+    {
+     "effect_options": {},
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "curtains"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"curtains\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「窗帘」切换：Curtains 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:189 (_TRANSITION_SPECS['curtains']); gallery=exciting@385 order 3; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {}
+  },
+  {
+   "key": "wind",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 4,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "wind"
+   },
+   "name_en": "Wind",
+   "name_zh": "风",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "wind",
+      "invX": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "wind"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"wind\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「风」切换：Wind 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:196 (_TRANSITION_SPECS['wind']); gallery=exciting@385 order 4; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :604",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "invX",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "invX": "1"
+      },
+      "right": {
+       "invX": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "prestige",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 5,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "prestige"
+   },
+   "name_en": "Prestige",
+   "name_zh": "威望",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {},
+   "option_variants": [
+    {
+     "effect_options": {},
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "prestige"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"prestige\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「威望」切换：Prestige 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:203 (_TRANSITION_SPECS['prestige']); gallery=exciting@385 order 5; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {}
+  },
+  {
+   "key": "fracture",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 6,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "fracture"
+   },
+   "name_en": "Fracture",
+   "name_zh": "断裂",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {},
+   "option_variants": [
+    {
+     "effect_options": {},
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "fracture"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"fracture\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「断裂」切换：Fracture 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:210 (_TRANSITION_SPECS['fracture']); gallery=exciting@385 order 6; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {}
+  },
+  {
+   "key": "crush",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 7,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "crush"
+   },
+   "name_en": "Crush",
+   "name_zh": "挤压",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {},
+   "option_variants": [
+    {
+     "effect_options": {},
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "crush"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"crush\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「挤压」切换：Crush 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:217 (_TRANSITION_SPECS['crush']); gallery=exciting@385 order 7; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {}
+  },
+  {
+   "key": "peel_off",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 8,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "peelOff",
+    "invX": "1"
+   },
+   "name_en": "Peel Off",
+   "name_zh": "剥落",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "peelOff"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "peelOff",
+      "invX": "1"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"peelOff\" invX=\"1\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「剥落」切换：Peel Off 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:224 (_TRANSITION_SPECS['peel_off']); gallery=exciting@385 order 8; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :611",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "invX",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "invX": null
+      },
+      "right": {
+       "invX": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "page_curl",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 9,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "pageCurlSingle",
+    "invX": "1"
+   },
+   "name_en": "Page Curl",
+   "name_zh": "页面卷曲",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    },
+    "pages": {
+     "type": "enum",
+     "default": "single",
+     "values": [
+      "single",
+      "double"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left",
+      "pages": "single"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "pageCurlSingle"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "left",
+      "pages": "double"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "pageCurlDouble"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right",
+      "pages": "single"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "pageCurlSingle",
+      "invX": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right",
+      "pages": "double"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "pageCurlDouble",
+      "invX": "1"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"pageCurlSingle\" invX=\"1\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「页面卷曲」切换：Page Curl 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:231 (_TRANSITION_SPECS['page_curl']); gallery=exciting@385 order 9; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :618",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "invX",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "invX": null
+      },
+      "right": {
+       "invX": "1"
+      }
+     }
+    },
+    "pages": {
+     "type": "enum",
+     "default": "single",
+     "wire": "attribute",
+     "wire_name": "prst",
+     "encoding": "token",
+     "values": {
+      "single": {
+       "prst": "pageCurlSingle"
+      },
+      "double": {
+       "prst": "pageCurlDouble"
+      }
+     }
+    }
+   },
+   "note": "prst=pageCurlSingle/Double、invX 控制方向；全部是 p15 扩展属性。"
+  },
+  {
+   "key": "airplane",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 10,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "airplane"
+   },
+   "name_en": "Airplane",
+   "name_zh": "飞机",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "airplane",
+      "invX": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "airplane"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"airplane\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「飞机」切换：Airplane 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:238 (_TRANSITION_SPECS['airplane']); gallery=exciting@385 order 10; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :630",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "invX",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "invX": "1"
+      },
+      "right": {
+       "invX": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "origami",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 11,
+   "namespace": "p15",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2012/main",
+   "spd": "med",
+   "element": "prstTrans",
+   "attrs": {
+    "prst": "origami"
+   },
+   "name_en": "Origami",
+   "name_zh": "折纸",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "origami",
+      "invX": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p15",
+     "element": "prstTrans",
+     "attrs": {
+      "prst": "origami"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p15=\"http://schemas.microsoft.com/office/powerpoint/2012/main\" Requires=\"p15\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p15:prstTrans prst=\"origami\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「折纸」切换：Origami 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:245 (_TRANSITION_SPECS['origami']); gallery=exciting@385 order 11; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :637",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "invX",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "invX": "1"
+      },
+      "right": {
+       "invX": null
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "dissolve",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 12,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "dissolve",
+   "attrs": {},
+   "name_en": "Dissolve",
+   "name_zh": "溶解",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:dissolve",
+   "iso_elements_reachable": [
+    "dissolve"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {},
+   "option_variants": [
+    {
+     "effect_options": {},
+     "namespace": "p",
+     "element": "dissolve",
+     "attrs": {},
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:dissolve/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "「溶解」切换：Dissolve 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:125 (_TRANSITION_SPECS['dissolve']); gallery=exciting@385 order 12; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; ISO element p:dissolve in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {}
+  },
+  {
+   "key": "checkerboard",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 13,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "checker",
+   "attrs": {},
+   "name_en": "Checkerboard",
+   "name_zh": "棋盘",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:checker",
+   "iso_elements_reachable": [
+    "checker"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "across",
+     "values": [
+      "across",
+      "down"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "across"
+     },
+     "namespace": "p",
+     "element": "checker",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "down"
+     },
+     "namespace": "p",
+     "element": "checker",
+     "attrs": {
+      "dir": "vert"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:checker/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "「棋盘」切换：Checkerboard 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:110 (_TRANSITION_SPECS['checkerboard']); gallery=exciting@385 order 13; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :644; ISO element p:checker in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "across",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "across": {
+       "dir": null
+      },
+      "down": {
+       "dir": "vert"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "blinds",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 14,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "blinds",
+   "attrs": {
+    "dir": "vert"
+   },
+   "name_en": "Blinds",
+   "name_zh": "百叶窗",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:blinds",
+   "iso_elements_reachable": [
+    "blinds"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "orientation": {
+     "type": "enum",
+     "default": "vertical",
+     "values": [
+      "horizontal",
+      "vertical"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "orientation": "horizontal"
+     },
+     "namespace": "p",
+     "element": "blinds",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "orientation": "vertical"
+     },
+     "namespace": "p",
+     "element": "blinds",
+     "attrs": {
+      "dir": "vert"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:blinds dir=\"vert\"/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "「百叶窗」切换：Blinds 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:105 (_TRANSITION_SPECS['blinds']); gallery=exciting@385 order 14; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :651; ISO element p:blinds in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "orientation": {
+     "type": "enum",
+     "default": "vertical",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "horizontal": {
+       "dir": null
+      },
+      "vertical": {
+       "dir": "vert"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "clock",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 15,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "wheel",
+   "attrs": {
+    "spokes": "1"
+   },
+   "name_en": "Clock",
+   "name_zh": "时钟",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:wheel",
+   "iso_elements_reachable": [
+    "wedge",
+    "wheel"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "style": {
+     "type": "enum",
+     "default": "clockwise",
+     "values": [
+      "clockwise",
+      "counterclockwise",
+      "wedge"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "style": "clockwise"
+     },
+     "namespace": "p",
+     "element": "wheel",
+     "attrs": {
+      "spokes": "1"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "style": "counterclockwise"
+     },
+     "namespace": "p14",
+     "element": "wheelReverse",
+     "attrs": {
+      "spokes": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "style": "wedge"
+     },
+     "namespace": "p",
+     "element": "wedge",
+     "attrs": {},
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:wheel spokes=\"1\"/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "「时钟」切换：Clock 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:252 (_TRANSITION_SPECS['clock']); gallery=exciting@385 order 15; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :658; ISO element p:wheel in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "style": {
+     "type": "enum",
+     "default": "clockwise",
+     "wire": "attribute",
+     "wire_name": "spokes",
+     "encoding": "token",
+     "values": {
+      "clockwise": {
+       "spokes": "1",
+       "element": "wheel"
+      },
+      "counterclockwise": {
+       "spokes": "1",
+       "element": "wheelReverse",
+       "prefix": "p14",
+       "fallback": "fade"
+      },
+      "wedge": {
+       "spokes": null,
+       "element": "wedge"
+      }
+     }
+    }
+   },
+   "note": "默认 p:wheel spokes=1；style=wedge 时换成 ISO 的 p:wedge，style=counterclockwise 时换成 p14:wheelReverse。"
+  },
+  {
+   "key": "ripple",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 16,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "ripple",
+   "attrs": {},
+   "name_en": "Ripple",
+   "name_zh": "涟漪",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "origin": {
+     "type": "enum",
+     "default": "center",
+     "values": [
+      "center",
+      "up_left",
+      "up_right",
+      "down_left",
+      "down_right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "origin": "center"
+     },
+     "namespace": "p14",
+     "element": "ripple",
+     "attrs": {},
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "origin": "up_left"
+     },
+     "namespace": "p14",
+     "element": "ripple",
+     "attrs": {
+      "dir": "lu"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "origin": "up_right"
+     },
+     "namespace": "p14",
+     "element": "ripple",
+     "attrs": {
+      "dir": "ru"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "origin": "down_left"
+     },
+     "namespace": "p14",
+     "element": "ripple",
+     "attrs": {
+      "dir": "ld"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "origin": "down_right"
+     },
+     "namespace": "p14",
+     "element": "ripple",
+     "attrs": {
+      "dir": "rd"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:ripple/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「涟漪」切换：Ripple 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:257 (_TRANSITION_SPECS['ripple']); gallery=exciting@385 order 16; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :679",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "origin": {
+     "type": "enum",
+     "default": "center",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "center": {
+       "dir": null
+      },
+      "up_left": {
+       "dir": "lu"
+      },
+      "up_right": {
+       "dir": "ru"
+      },
+      "down_left": {
+       "dir": "ld"
+      },
+      "down_right": {
+       "dir": "rd"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "honeycomb",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 17,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "honeycomb",
+   "attrs": {},
+   "name_en": "Honeycomb",
+   "name_zh": "蜂窝",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {},
+   "option_variants": [
+    {
+     "effect_options": {},
+     "namespace": "p14",
+     "element": "honeycomb",
+     "attrs": {},
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:honeycomb/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「蜂窝」切换：Honeycomb 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:264 (_TRANSITION_SPECS['honeycomb']); gallery=exciting@385 order 17; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {}
+  },
+  {
+   "key": "glitter",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 18,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "glitter",
+   "attrs": {},
+   "name_en": "Glitter",
+   "name_zh": "闪光",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "shape": {
+     "type": "enum",
+     "default": "diamond",
+     "values": [
+      "diamond",
+      "hexagon"
+     ]
+    },
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "shape": "diamond",
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "glitter",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "shape": "diamond",
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "glitter",
+     "attrs": {},
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "shape": "diamond",
+      "direction": "up"
+     },
+     "namespace": "p14",
+     "element": "glitter",
+     "attrs": {
+      "dir": "d"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "shape": "diamond",
+      "direction": "down"
+     },
+     "namespace": "p14",
+     "element": "glitter",
+     "attrs": {
+      "dir": "u"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "shape": "hexagon",
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "glitter",
+     "attrs": {
+      "pattern": "hexagon",
+      "dir": "r"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "shape": "hexagon",
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "glitter",
+     "attrs": {
+      "pattern": "hexagon"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "shape": "hexagon",
+      "direction": "up"
+     },
+     "namespace": "p14",
+     "element": "glitter",
+     "attrs": {
+      "pattern": "hexagon",
+      "dir": "d"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "shape": "hexagon",
+      "direction": "down"
+     },
+     "namespace": "p14",
+     "element": "glitter",
+     "attrs": {
+      "pattern": "hexagon",
+      "dir": "u"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:glitter/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「闪光」切换：Glitter 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:271 (_TRANSITION_SPECS['glitter']); gallery=exciting@385 order 18; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :692",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "shape": {
+     "type": "enum",
+     "default": "diamond",
+     "wire": "attribute",
+     "wire_name": "pattern",
+     "encoding": "token",
+     "values": {
+      "diamond": {
+       "pattern": null
+      },
+      "hexagon": {
+       "pattern": "hexagon"
+      }
+     }
+    },
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": "r"
+      },
+      "right": {
+       "dir": null
+      },
+      "up": {
+       "dir": "d"
+      },
+      "down": {
+       "dir": "u"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "vortex",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 19,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "vortex",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Vortex",
+   "name_zh": "漩涡",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "vortex",
+     "attrs": {},
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "vortex",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "up"
+     },
+     "namespace": "p14",
+     "element": "vortex",
+     "attrs": {
+      "dir": "u"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "down"
+     },
+     "namespace": "p14",
+     "element": "vortex",
+     "attrs": {
+      "dir": "d"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:vortex dir=\"r\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「漩涡」切换：Vortex 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:278 (_TRANSITION_SPECS['vortex']); gallery=exciting@385 order 19; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :709",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": null
+      },
+      "right": {
+       "dir": "r"
+      },
+      "up": {
+       "dir": "u"
+      },
+      "down": {
+       "dir": "d"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "shred",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 20,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "shred",
+   "attrs": {
+    "dir": "out"
+   },
+   "name_en": "Shred",
+   "name_zh": "碎片",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "pattern": {
+     "type": "enum",
+     "default": "strips",
+     "values": [
+      "strips",
+      "rectangle"
+     ]
+    },
+    "direction": {
+     "type": "enum",
+     "default": "out",
+     "values": [
+      "in",
+      "out"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "pattern": "strips",
+      "direction": "in"
+     },
+     "namespace": "p14",
+     "element": "shred",
+     "attrs": {},
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "pattern": "strips",
+      "direction": "out"
+     },
+     "namespace": "p14",
+     "element": "shred",
+     "attrs": {
+      "dir": "out"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "pattern": "rectangle",
+      "direction": "in"
+     },
+     "namespace": "p14",
+     "element": "shred",
+     "attrs": {
+      "pattern": "rectangle"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "pattern": "rectangle",
+      "direction": "out"
+     },
+     "namespace": "p14",
+     "element": "shred",
+     "attrs": {
+      "dir": "out",
+      "pattern": "rectangle"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:shred dir=\"out\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「碎片」切换：Shred 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:285 (_TRANSITION_SPECS['shred']); gallery=exciting@385 order 20; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :712",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "pattern": {
+     "type": "enum",
+     "default": "strips",
+     "wire": "attribute",
+     "wire_name": "pattern",
+     "encoding": "token",
+     "values": {
+      "strips": {
+       "pattern": null
+      },
+      "rectangle": {
+       "pattern": "rectangle"
+      }
+     }
+    },
+    "direction": {
+     "type": "enum",
+     "default": "out",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "in": {
+       "dir": null
+      },
+      "out": {
+       "dir": "out"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "switch",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 21,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "switch",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Switch",
+   "name_zh": "切换",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "switch",
+     "attrs": {
+      "dir": "l"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "switch",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:switch dir=\"r\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「切换」切换：Switch 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:292 (_TRANSITION_SPECS['switch']); gallery=exciting@385 order 21; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :724",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": "l"
+      },
+      "right": {
+       "dir": "r"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "flip",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 22,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "flip",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Flip",
+   "name_zh": "翻转",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "flip",
+     "attrs": {
+      "dir": "l"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "flip",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:flip dir=\"r\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「翻转」切换：Flip 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:299 (_TRANSITION_SPECS['flip']); gallery=exciting@385 order 22; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :731",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": "l"
+      },
+      "right": {
+       "dir": "r"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "gallery",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 23,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "gallery",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Gallery",
+   "name_zh": "画廊",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "gallery",
+     "attrs": {
+      "dir": "l"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "gallery",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:gallery dir=\"r\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「画廊」切换：Gallery 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:306 (_TRANSITION_SPECS['gallery']); gallery=exciting@385 order 23; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :738",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": "l"
+      },
+      "right": {
+       "dir": "r"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "cube",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 24,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "prism",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Cube",
+   "name_zh": "立方体",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {},
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "up"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "dir": "u"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "down"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "dir": "d"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:prism dir=\"r\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「立方体」切换：Cube 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:313 (_TRANSITION_SPECS['cube']); gallery=exciting@385 order 24; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :745",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": null
+      },
+      "right": {
+       "dir": "r"
+      },
+      "up": {
+       "dir": "u"
+      },
+      "down": {
+       "dir": "d"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "doors",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 25,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "doors",
+   "attrs": {
+    "dir": "vert"
+   },
+   "name_en": "Doors",
+   "name_zh": "门",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "orientation": {
+     "type": "enum",
+     "default": "vertical",
+     "values": [
+      "horizontal",
+      "vertical"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "orientation": "horizontal"
+     },
+     "namespace": "p14",
+     "element": "doors",
+     "attrs": {},
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "orientation": "vertical"
+     },
+     "namespace": "p14",
+     "element": "doors",
+     "attrs": {
+      "dir": "vert"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:doors dir=\"vert\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「门」切换：Doors 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:320 (_TRANSITION_SPECS['doors']); gallery=exciting@385 order 25; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :748",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "orientation": {
+     "type": "enum",
+     "default": "vertical",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "horizontal": {
+       "dir": null
+      },
+      "vertical": {
+       "dir": "vert"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "box",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 26,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "zoom",
+   "attrs": {},
+   "name_en": "Box",
+   "name_zh": "盒状",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:zoom",
+   "iso_elements_reachable": [
+    "zoom"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "out",
+     "values": [
+      "in",
+      "out"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "in"
+     },
+     "namespace": "p",
+     "element": "zoom",
+     "attrs": {
+      "dir": "in"
+     },
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "direction": "out"
+     },
+     "namespace": "p",
+     "element": "zoom",
+     "attrs": {},
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:zoom/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "「盒状」切换：Box 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:327 (_TRANSITION_SPECS['box']); gallery=exciting@385 order 26; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :755; ISO element p:zoom in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "out",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "in": {
+       "dir": "in"
+      },
+      "out": {
+       "dir": null
+      }
+     }
+    }
+   },
+   "note": "ISO 的 p:zoom；注意与现代画廊里的 zoom（p14:warp）不是同一个元素。"
+  },
+  {
+   "key": "comb",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 27,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "comb",
+   "attrs": {},
+   "name_en": "Comb",
+   "name_zh": "梳理",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:comb",
+   "iso_elements_reachable": [
+    "comb"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "orientation": {
+     "type": "enum",
+     "default": "horizontal",
+     "values": [
+      "horizontal",
+      "vertical"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "orientation": "horizontal"
+     },
+     "namespace": "p",
+     "element": "comb",
+     "attrs": {},
+     "fallback": null
+    },
+    {
+     "effect_options": {
+      "orientation": "vertical"
+     },
+     "namespace": "p",
+     "element": "comb",
+     "attrs": {
+      "dir": "vert"
+     },
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:comb/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "「梳理」切换：Comb 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:115 (_TRANSITION_SPECS['comb']); gallery=exciting@385 order 27; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :762; ISO element p:comb in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "orientation": {
+     "type": "enum",
+     "default": "horizontal",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "horizontal": {
+       "dir": null
+      },
+      "vertical": {
+       "dir": "vert"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "zoom",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 28,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "warp",
+   "attrs": {
+    "dir": "in"
+   },
+   "name_en": "Zoom",
+   "name_zh": "缩放",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "in",
+     "values": [
+      "in",
+      "out"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "in"
+     },
+     "namespace": "p14",
+     "element": "warp",
+     "attrs": {
+      "dir": "in"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "out"
+     },
+     "namespace": "p14",
+     "element": "warp",
+     "attrs": {},
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:warp dir=\"in\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「缩放」切换：Zoom 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:135 (_TRANSITION_SPECS['zoom']); gallery=exciting@385 order 28; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :769",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "in",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "in": {
+       "dir": "in"
+      },
+      "out": {
+       "dir": null
+      }
+     }
+    }
+   },
+   "note": "p14:warp，现代画廊的「缩放」；ISO 里没有 warp，兜底为 p:fade。"
+  },
+  {
+   "key": "random",
+   "gallery": "exciting",
+   "gallery_zh": "华丽",
+   "gallery_order": 29,
+   "namespace": "p",
+   "namespace_uri": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "spd": "med",
+   "element": "random",
+   "attrs": {},
+   "name_en": "Random",
+   "name_zh": "随机",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": true,
+   "iso_element": "p:random",
+   "iso_elements_reachable": [
+    "random"
+   ],
+   "requires_mc_alternatecontent": false,
+   "fallback": null,
+   "fallback_element": null,
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {},
+   "option_variants": [
+    {
+     "effect_options": {},
+     "namespace": "p",
+     "element": "random",
+     "attrs": {},
+     "fallback": null
+    }
+   ],
+   "xml_skeleton": "<p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:random/></p:transition>",
+   "xml_root": "transition",
+   "xml_namespace": "http://schemas.openxmlformats.org/presentationml/2006/main",
+   "observable": "「随机」切换：Random 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:100 (_TRANSITION_SPECS['random']); gallery=exciting@385 order 29; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; ISO element p:random in pml.xsd CT_SlideTransition",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {}
+  },
+  {
+   "key": "pan",
+   "gallery": "dynamic_content",
+   "gallery_zh": "动态内容",
+   "gallery_order": 1,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "pan",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Pan",
+   "name_zh": "平移",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "pan",
+     "attrs": {},
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "pan",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "up"
+     },
+     "namespace": "p14",
+     "element": "pan",
+     "attrs": {
+      "dir": "u"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "down"
+     },
+     "namespace": "p14",
+     "element": "pan",
+     "attrs": {
+      "dir": "d"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:pan dir=\"r\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「平移」切换：Pan 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:333 (_TRANSITION_SPECS['pan']); gallery=dynamic_content@385 order 1; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :776",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": null
+      },
+      "right": {
+       "dir": "r"
+      },
+      "up": {
+       "dir": "u"
+      },
+      "down": {
+       "dir": "d"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "ferris_wheel",
+   "gallery": "dynamic_content",
+   "gallery_zh": "动态内容",
+   "gallery_order": 2,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "ferris",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Ferris Wheel",
+   "name_zh": "摩天轮",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "ferris",
+     "attrs": {
+      "dir": "l"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "ferris",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:ferris dir=\"r\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「摩天轮」切换：Ferris Wheel 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:340 (_TRANSITION_SPECS['ferris_wheel']); gallery=dynamic_content@385 order 2; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :779",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": "l"
+      },
+      "right": {
+       "dir": "r"
+      }
+     }
+    }
+   },
+   "note": "元素名是 p14:ferris，不是 gallery key 的拼写。"
+  },
+  {
+   "key": "conveyor",
+   "gallery": "dynamic_content",
+   "gallery_zh": "动态内容",
+   "gallery_order": 3,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "conveyor",
+   "attrs": {
+    "dir": "r"
+   },
+   "name_en": "Conveyor",
+   "name_zh": "传送带",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "conveyor",
+     "attrs": {
+      "dir": "l"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "conveyor",
+     "attrs": {
+      "dir": "r"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:conveyor dir=\"r\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「传送带」切换：Conveyor 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:347 (_TRANSITION_SPECS['conveyor']); gallery=dynamic_content@385 order 3; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :786",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": "l"
+      },
+      "right": {
+       "dir": "r"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "rotate",
+   "gallery": "dynamic_content",
+   "gallery_zh": "动态内容",
+   "gallery_order": 4,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "prism",
+   "attrs": {
+    "dir": "r",
+    "isContent": "1"
+   },
+   "name_en": "Rotate",
+   "name_zh": "旋转",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "isContent": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "dir": "r",
+      "isContent": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "up"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "dir": "u",
+      "isContent": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "down"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "dir": "d",
+      "isContent": "1"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:prism dir=\"r\" isContent=\"1\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「旋转」切换：Rotate 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:354 (_TRANSITION_SPECS['rotate']); gallery=dynamic_content@385 order 4; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :793",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": null
+      },
+      "right": {
+       "dir": "r"
+      },
+      "up": {
+       "dir": "u"
+      },
+      "down": {
+       "dir": "d"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "window",
+   "gallery": "dynamic_content",
+   "gallery_zh": "动态内容",
+   "gallery_order": 5,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "window",
+   "attrs": {},
+   "name_en": "Window",
+   "name_zh": "窗口",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "orientation": {
+     "type": "enum",
+     "default": "horizontal",
+     "values": [
+      "horizontal",
+      "vertical"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "orientation": "horizontal"
+     },
+     "namespace": "p14",
+     "element": "window",
+     "attrs": {},
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "orientation": "vertical"
+     },
+     "namespace": "p14",
+     "element": "window",
+     "attrs": {
+      "dir": "vert"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:window/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「窗口」切换：Window 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:361 (_TRANSITION_SPECS['window']); gallery=dynamic_content@385 order 5; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :796",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "orientation": {
+     "type": "enum",
+     "default": "horizontal",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "horizontal": {
+       "dir": null
+      },
+      "vertical": {
+       "dir": "vert"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "orbit",
+   "gallery": "dynamic_content",
+   "gallery_zh": "动态内容",
+   "gallery_order": 6,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "prism",
+   "attrs": {
+    "dir": "r",
+    "isContent": "1",
+    "isInverted": "1"
+   },
+   "name_en": "Orbit",
+   "name_zh": "轨道",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "values": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "left"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "isContent": "1",
+      "isInverted": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "right"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "dir": "r",
+      "isContent": "1",
+      "isInverted": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "up"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "dir": "u",
+      "isContent": "1",
+      "isInverted": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "down"
+     },
+     "namespace": "p14",
+     "element": "prism",
+     "attrs": {
+      "dir": "d",
+      "isContent": "1",
+      "isInverted": "1"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:prism dir=\"r\" isContent=\"1\" isInverted=\"1\"/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「轨道」切换：Orbit 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:368 (_TRANSITION_SPECS['orbit']); gallery=dynamic_content@385 order 6; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :803",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "right",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "left": {
+       "dir": null
+      },
+      "right": {
+       "dir": "r"
+      },
+      "up": {
+       "dir": "u"
+      },
+      "down": {
+       "dir": "d"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "fly_through",
+   "gallery": "dynamic_content",
+   "gallery_zh": "动态内容",
+   "gallery_order": 7,
+   "namespace": "p14",
+   "namespace_uri": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+   "spd": "med",
+   "element": "flythrough",
+   "attrs": {},
+   "name_en": "Fly Through",
+   "name_zh": "穿越",
+   "name_zh_confidence": "inferred",
+   "name_zh_source": "PowerPoint zh-CN UI (knowledge; no machine-readable local source)",
+   "is_iso": false,
+   "iso_element": null,
+   "iso_elements_reachable": [],
+   "requires_mc_alternatecontent": true,
+   "fallback": "fade",
+   "fallback_element": "p:fade",
+   "default_duration": 0.4,
+   "default_duration_source": "pptx_transitions.py:66 (DEFAULT_TRANSITION_DURATION = 0.4)",
+   "effect_options": {
+    "direction": {
+     "type": "enum",
+     "default": "in",
+     "values": [
+      "in",
+      "out"
+     ]
+    },
+    "bounce": {
+     "type": "boolean",
+     "default": false,
+     "values": [
+      false,
+      true
+     ]
+    }
+   },
+   "option_variants": [
+    {
+     "effect_options": {
+      "direction": "in",
+      "bounce": false
+     },
+     "namespace": "p14",
+     "element": "flythrough",
+     "attrs": {},
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "in",
+      "bounce": true
+     },
+     "namespace": "p14",
+     "element": "flythrough",
+     "attrs": {
+      "hasBounce": "1"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "out",
+      "bounce": false
+     },
+     "namespace": "p14",
+     "element": "flythrough",
+     "attrs": {
+      "dir": "out"
+     },
+     "fallback": "fade"
+    },
+    {
+     "effect_options": {
+      "direction": "out",
+      "bounce": true
+     },
+     "namespace": "p14",
+     "element": "flythrough",
+     "attrs": {
+      "dir": "out",
+      "hasBounce": "1"
+     },
+     "fallback": "fade"
+    }
+   ],
+   "xml_skeleton": "<mc:AlternateContent xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><mc:Choice xmlns:p14=\"http://schemas.microsoft.com/office/powerpoint/2010/main\" Requires=\"p14\"><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p14:flythrough/></p:transition></mc:Choice><mc:Fallback><p:transition xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" spd=\"med\"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>",
+   "xml_root": "AlternateContent",
+   "xml_namespace": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+   "observable": "「穿越」切换：Fly Through 的整页过渡效果。",
+   "observable_confidence": "inferred",
+   "source": "pptx_transitions.py:375 (_TRANSITION_SPECS['fly_through']); gallery=dynamic_content@385 order 7; NATIVE_TRANSITIONS registry line 816; element/attrs from _effect_spec() defaults; option contract at :806",
+   "confidence": "verified",
+   "field_confidence": {
+    "gallery": "verified",
+    "namespace": "verified",
+    "element": "verified",
+    "attrs": "verified",
+    "effect_options": "verified",
+    "xml_skeleton": "verified",
+    "default_duration": "verified",
+    "name_zh": "inferred",
+    "observable": "inferred"
+   },
+   "option_encoding": {
+    "direction": {
+     "type": "enum",
+     "default": "in",
+     "wire": "attribute",
+     "wire_name": "dir",
+     "encoding": "token",
+     "values": {
+      "in": {
+       "dir": null
+      },
+      "out": {
+       "dir": "out"
+      }
+     }
+    },
+    "bounce": {
+     "type": "boolean",
+     "default": false,
+     "wire": "attribute",
+     "wire_name": "hasBounce",
+     "encoding": "boolean",
+     "values": {
+      "false": {
+       "hasBounce": null
+      },
+      "true": {
+       "hasBounce": "1"
+      }
+     }
+    }
+   },
+   "note": "唯一带布尔 Effect Option（hasBounce）的切换。"
+  }
+ ]
+}

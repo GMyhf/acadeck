@@ -1,0 +1,1958 @@
+{
+  "schema_version": 1,
+  "source": "Font Awesome Free 6.x, style=solid",
+  "source_url": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.x/metadata/icons.json",
+  "license": {
+    "icons": "CC BY 4.0",
+    "fonts": "SIL OFL 1.1",
+    "code": "MIT",
+    "url": "https://fontawesome.com/license/free",
+    "obligation": "分发含图标的 deck 时须保留署名（见 LICENSE.md）"
+  },
+  "usage_policy": {
+    "banned": "禁止 Unicode emoji 充当图标",
+    "may": "图标可作行首装饰或章节视觉锚，每页 ≤1 个",
+    "may_not": "图标不得单独承担信息（不得用图标替代文字标签）",
+    "insert_as": "SVG 作为矢量图插入；需要改色时在 PowerPoint 里「转换为形状」"
+  },
+  "count": 93,
+  "icons": [
+    {
+      "name": "atom",
+      "name_zh": "原子",
+      "tags_zh": [
+        "原子",
+        "物理",
+        "微观",
+        "量子"
+      ],
+      "label": "Atom",
+      "unicode": "f5d2",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "atom.svg",
+      "sha256": "dee4621eecb3f7e0",
+      "advice_zh": "章节视觉锚；不单独代表概念"
+    },
+    {
+      "name": "magnet",
+      "name_zh": "磁铁",
+      "tags_zh": [
+        "磁",
+        "磁场",
+        "磁性",
+        "实验"
+      ],
+      "label": "Magnet",
+      "unicode": "f076",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "magnet.svg",
+      "sha256": "9240e9bd8850741f",
+      "advice_zh": "磁性实验章节锚"
+    },
+    {
+      "name": "flask",
+      "name_zh": "烧瓶",
+      "tags_zh": [
+        "化学",
+        "实验",
+        "溶液"
+      ],
+      "label": "Flask",
+      "unicode": "f0c3",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "flask.svg",
+      "sha256": "765eba8579da2088",
+      "advice_zh": "实验章节锚"
+    },
+    {
+      "name": "vial",
+      "name_zh": "试管",
+      "tags_zh": [
+        "试管",
+        "样品",
+        "实验"
+      ],
+      "label": "Vial",
+      "unicode": "f492",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "vial.svg",
+      "sha256": "890eedf86e77ac75",
+      "advice_zh": "样品/试剂"
+    },
+    {
+      "name": "microscope",
+      "name_zh": "显微镜",
+      "tags_zh": [
+        "显微",
+        "观测",
+        "小尺度"
+      ],
+      "label": "Microscope",
+      "unicode": "f610",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "microscope.svg",
+      "sha256": "103f58fb8ffcca9d",
+      "advice_zh": "观测手段章节"
+    },
+    {
+      "name": "thermometer",
+      "name_zh": "温度计",
+      "tags_zh": [
+        "温度",
+        "热学",
+        "测量"
+      ],
+      "label": "Thermometer",
+      "unicode": "f491",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "thermometer.svg",
+      "sha256": "ed06f3f267fe5d04",
+      "advice_zh": "热学测量"
+    },
+    {
+      "name": "temperature-half",
+      "name_zh": "半温",
+      "tags_zh": [
+        "温度",
+        "半导",
+        "热"
+      ],
+      "label": "Temperature Half",
+      "unicode": "f2c9",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        320,
+        512
+      ],
+      "file": "temperature-half.svg",
+      "sha256": "6bec678be0619695",
+      "advice_zh": "温度区间标记"
+    },
+    {
+      "name": "bolt",
+      "name_zh": "闪电",
+      "tags_zh": [
+        "电",
+        "闪电",
+        "高压",
+        "瞬态"
+      ],
+      "label": "Bolt",
+      "unicode": "f0e7",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "bolt.svg",
+      "sha256": "c586d62bbbaa40e2",
+      "advice_zh": "电学/瞬态"
+    },
+    {
+      "name": "wave-square",
+      "name_zh": "方波",
+      "tags_zh": [
+        "波形",
+        "信号",
+        "方波",
+        "振动"
+      ],
+      "label": "Wave Square",
+      "unicode": "f83e",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        640,
+        512
+      ],
+      "file": "wave-square.svg",
+      "sha256": "3fe48645be9ade23",
+      "advice_zh": "信号与振动"
+    },
+    {
+      "name": "water",
+      "name_zh": "水",
+      "tags_zh": [
+        "水",
+        "流体",
+        "液面"
+      ],
+      "label": "Water",
+      "unicode": "f773",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "water.svg",
+      "sha256": "796f002de1f01068",
+      "advice_zh": "流体实验"
+    },
+    {
+      "name": "wind",
+      "name_zh": "风",
+      "tags_zh": [
+        "气流",
+        "风",
+        "流动"
+      ],
+      "label": "Wind",
+      "unicode": "f72e",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "wind.svg",
+      "sha256": "214838e59eb37192",
+      "advice_zh": "气流/流场"
+    },
+    {
+      "name": "fire",
+      "name_zh": "火",
+      "tags_zh": [
+        "燃烧",
+        "热",
+        "火焰"
+      ],
+      "label": "Fire",
+      "unicode": "f06d",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "fire.svg",
+      "sha256": "6f48b12a92499bca",
+      "advice_zh": "燃烧类题目"
+    },
+    {
+      "name": "snowflake",
+      "name_zh": "雪花",
+      "tags_zh": [
+        "低温",
+        "结晶",
+        "冰"
+      ],
+      "label": "Snowflake",
+      "unicode": "f2dc",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "snowflake.svg",
+      "sha256": "309c6838338e1204",
+      "advice_zh": "低温/结晶"
+    },
+    {
+      "name": "radiation",
+      "name_zh": "辐射",
+      "tags_zh": [
+        "辐射",
+        "核",
+        "放射性"
+      ],
+      "label": "Radiation",
+      "unicode": "f7b9",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "radiation.svg",
+      "sha256": "ab5be055c778995e",
+      "advice_zh": "辐射类题目"
+    },
+    {
+      "name": "gauge",
+      "name_zh": "仪表",
+      "tags_zh": [
+        "仪表",
+        "读数",
+        "压力"
+      ],
+      "label": "Gauge",
+      "unicode": "f624",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "gauge.svg",
+      "sha256": "1870ddf179244c59",
+      "advice_zh": "读数/压力"
+    },
+    {
+      "name": "gauge-high",
+      "name_zh": "高读数",
+      "tags_zh": [
+        "仪表",
+        "高速",
+        "满载"
+      ],
+      "label": "Gauge High",
+      "unicode": "f625",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "gauge-high.svg",
+      "sha256": "077b1db0bc4facae",
+      "advice_zh": "高值标记"
+    },
+    {
+      "name": "scale-balanced",
+      "name_zh": "天平",
+      "tags_zh": [
+        "天平",
+        "称量",
+        "平衡"
+      ],
+      "label": "Scale Balanced",
+      "unicode": "f24e",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        640,
+        512
+      ],
+      "file": "scale-balanced.svg",
+      "sha256": "8fcc3bb71e56e89d",
+      "advice_zh": "称量/平衡"
+    },
+    {
+      "name": "weight-hanging",
+      "name_zh": "砝码",
+      "tags_zh": [
+        "砝码",
+        "质量",
+        "重力"
+      ],
+      "label": "Weight Hanging",
+      "unicode": "f5cd",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "weight-hanging.svg",
+      "sha256": "e481d15be6e4795e",
+      "advice_zh": "质量/配重"
+    },
+    {
+      "name": "ruler",
+      "name_zh": "直尺",
+      "tags_zh": [
+        "尺度",
+        "长度",
+        "测量"
+      ],
+      "label": "Ruler",
+      "unicode": "f545",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "ruler.svg",
+      "sha256": "5b6490c13c6a8458",
+      "advice_zh": "长度测量"
+    },
+    {
+      "name": "syringe",
+      "name_zh": "注射器",
+      "tags_zh": [
+        "注入",
+        "流量",
+        "控制"
+      ],
+      "label": "Syringe",
+      "unicode": "f48e",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "syringe.svg",
+      "sha256": "6c34e635c4fde4c8",
+      "advice_zh": "注入/流量控制"
+    },
+    {
+      "name": "circle-nodes",
+      "name_zh": "节点网络",
+      "tags_zh": [
+        "网络",
+        "模型",
+        "关联"
+      ],
+      "label": "Circle Nodes",
+      "unicode": "e4e2",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "circle-nodes.svg",
+      "sha256": "7ad0c25401779afc",
+      "advice_zh": "模型关系"
+    },
+    {
+      "name": "satellite",
+      "name_zh": "卫星",
+      "tags_zh": [
+        "轨道",
+        "航天"
+      ],
+      "label": "Satellite",
+      "unicode": "f7bf",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "satellite.svg",
+      "sha256": "5e7c81932daafc2f",
+      "advice_zh": "轨道类题目"
+    },
+    {
+      "name": "rocket",
+      "name_zh": "火箭",
+      "tags_zh": [
+        "推进",
+        "发射"
+      ],
+      "label": "Rocket",
+      "unicode": "f135",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "rocket.svg",
+      "sha256": "d8bb3462ef3788a1",
+      "advice_zh": "推进类题目"
+    },
+    {
+      "name": "compass-drafting",
+      "name_zh": "圆规",
+      "tags_zh": [
+        "作图",
+        "几何",
+        "构造"
+      ],
+      "label": "Compass Drafting",
+      "unicode": "f568",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "compass-drafting.svg",
+      "sha256": "fca4773ac9455677",
+      "advice_zh": "几何构造"
+    },
+    {
+      "name": "chart-line",
+      "name_zh": "折线图",
+      "tags_zh": [
+        "折线",
+        "趋势",
+        "数据"
+      ],
+      "label": "Chart Line",
+      "unicode": "f201",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "chart-line.svg",
+      "sha256": "e86659d90b5642dc",
+      "advice_zh": "指代某个图时作行首装饰"
+    },
+    {
+      "name": "chart-bar",
+      "name_zh": "柱状图",
+      "tags_zh": [
+        "柱状",
+        "对比",
+        "数据"
+      ],
+      "label": "Chart Bar",
+      "unicode": "f080",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "chart-bar.svg",
+      "sha256": "123d3b1405b96ace",
+      "advice_zh": "对比类"
+    },
+    {
+      "name": "chart-area",
+      "name_zh": "面积图",
+      "tags_zh": [
+        "面积",
+        "累积",
+        "数据"
+      ],
+      "label": "Chart Area",
+      "unicode": "f1fe",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "chart-area.svg",
+      "sha256": "b56d7aba6c2a0904",
+      "advice_zh": "累积量"
+    },
+    {
+      "name": "chart-pie",
+      "name_zh": "饼图",
+      "tags_zh": [
+        "占比",
+        "比例"
+      ],
+      "label": "Chart Pie",
+      "unicode": "f200",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "chart-pie.svg",
+      "sha256": "53242cfa8a7cdba5",
+      "advice_zh": "占比（少用）"
+    },
+    {
+      "name": "chart-simple",
+      "name_zh": "简图",
+      "tags_zh": [
+        "图表",
+        "数据"
+      ],
+      "label": "Chart Simple",
+      "unicode": "e473",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "chart-simple.svg",
+      "sha256": "3f04c8bfa3f84d29",
+      "advice_zh": "通用图表"
+    },
+    {
+      "name": "table",
+      "name_zh": "表格",
+      "tags_zh": [
+        "表格",
+        "数据",
+        "行列"
+      ],
+      "label": "Table",
+      "unicode": "f0ce",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "table.svg",
+      "sha256": "09c6455ebca1163f",
+      "advice_zh": "表格页"
+    },
+    {
+      "name": "calculator",
+      "name_zh": "计算器",
+      "tags_zh": [
+        "计算",
+        "数值",
+        "求解"
+      ],
+      "label": "Calculator",
+      "unicode": "f1ec",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "file": "calculator.svg",
+      "sha256": "6212f54b0872ffaf",
+      "advice_zh": "数值求解"
+    },
+    {
+      "name": "percent",
+      "name_zh": "百分比",
+      "tags_zh": [
+        "百分比",
+        "比例",
+        "提升"
+      ],
+      "label": "Percent",
+      "unicode": "25",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "file": "percent.svg",
+      "sha256": "f85d8aca5d91e31f",
+      "advice_zh": "相对变化"
+    },
+    {
+      "name": "infinity",
+      "name_zh": "无穷",
+      "tags_zh": [
+        "无穷",
+        "极限",
+        "极限值"
+      ],
+      "label": "Infinity",
+      "unicode": "f534",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        640,
+        512
+      ],
+      "file": "infinity.svg",
+      "sha256": "edabbc4cc4accc4e",
+      "advice_zh": "极限/发散"
+    },
+    {
+      "name": "square-root-variable",
+      "name_zh": "根式",
+      "tags_zh": [
+        "根号",
+        "开方",
+        "公式"
+      ],
+      "label": "Square Root Variable",
+      "unicode": "f698",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "square-root-variable.svg",
+      "sha256": "8bccf076d00e39e6",
+      "advice_zh": "公式页锚"
+    },
+    {
+      "name": "equals",
+      "name_zh": "等于",
+      "tags_zh": [
+        "等于",
+        "等式",
+        "关系"
+      ],
+      "label": "Equals",
+      "unicode": "3d",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "equals.svg",
+      "sha256": "f88cb2b3f7192336",
+      "advice_zh": "等式关系"
+    },
+    {
+      "name": "not-equal",
+      "name_zh": "不等",
+      "tags_zh": [
+        "不等",
+        "差异"
+      ],
+      "label": "Not Equal",
+      "unicode": "f53e",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "not-equal.svg",
+      "sha256": "ae4abfb0b5098c21",
+      "advice_zh": "差异标记"
+    },
+    {
+      "name": "divide",
+      "name_zh": "除",
+      "tags_zh": [
+        "除法",
+        "比值"
+      ],
+      "label": "Divide",
+      "unicode": "f529",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "divide.svg",
+      "sha256": "26f8473336b259b1",
+      "advice_zh": "比值"
+    },
+    {
+      "name": "superscript",
+      "name_zh": "上标",
+      "tags_zh": [
+        "上标",
+        "指数",
+        "幂"
+      ],
+      "label": "Superscript",
+      "unicode": "f12b",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "superscript.svg",
+      "sha256": "d9cf72d44c0f64f0",
+      "advice_zh": "幂次"
+    },
+    {
+      "name": "subscript",
+      "name_zh": "下标",
+      "tags_zh": [
+        "下标",
+        "索引",
+        "分量"
+      ],
+      "label": "Subscript",
+      "unicode": "f12c",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "subscript.svg",
+      "sha256": "a43f4d85d565b91f",
+      "advice_zh": "分量"
+    },
+    {
+      "name": "plus",
+      "name_zh": "加",
+      "tags_zh": [
+        "加",
+        "增加",
+        "正"
+      ],
+      "label": "Plus",
+      "unicode": "2b",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "plus.svg",
+      "sha256": "42468b635dc36fa6",
+      "advice_zh": "增量"
+    },
+    {
+      "name": "minus",
+      "name_zh": "减",
+      "tags_zh": [
+        "减",
+        "减少",
+        "负"
+      ],
+      "label": "Minus",
+      "unicode": "f068",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "minus.svg",
+      "sha256": "7ebaf0852d419a56",
+      "advice_zh": "减量"
+    },
+    {
+      "name": "arrow-right",
+      "name_zh": "右箭头",
+      "tags_zh": [
+        "向右",
+        "流程",
+        "后续"
+      ],
+      "label": "Arrow Right",
+      "unicode": "f061",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "arrow-right.svg",
+      "sha256": "572c795d29a818f3",
+      "advice_zh": "流程推进"
+    },
+    {
+      "name": "arrow-left",
+      "name_zh": "左箭头",
+      "tags_zh": [
+        "向左",
+        "回退"
+      ],
+      "label": "Arrow Left",
+      "unicode": "f060",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "arrow-left.svg",
+      "sha256": "71fad33952990426",
+      "advice_zh": "回退"
+    },
+    {
+      "name": "arrow-up",
+      "name_zh": "上箭头",
+      "tags_zh": [
+        "向上",
+        "升高"
+      ],
+      "label": "Arrow Up",
+      "unicode": "f062",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "file": "arrow-up.svg",
+      "sha256": "bf07e69284855176",
+      "advice_zh": "升高"
+    },
+    {
+      "name": "arrow-down",
+      "name_zh": "下箭头",
+      "tags_zh": [
+        "向下",
+        "降低"
+      ],
+      "label": "Arrow Down",
+      "unicode": "f063",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "file": "arrow-down.svg",
+      "sha256": "7cf32586f2de14db",
+      "advice_zh": "降低"
+    },
+    {
+      "name": "arrow-right-long",
+      "name_zh": "长右箭头",
+      "tags_zh": [
+        "长箭头",
+        "推进"
+      ],
+      "label": "Arrow Right Long",
+      "unicode": "f178",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "arrow-right-long.svg",
+      "sha256": "81ba0bacf3fab263",
+      "advice_zh": "跨区推进"
+    },
+    {
+      "name": "arrow-trend-up",
+      "name_zh": "上升趋势",
+      "tags_zh": [
+        "上升",
+        "增长"
+      ],
+      "label": "Arrow Trend Up",
+      "unicode": "e098",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "arrow-trend-up.svg",
+      "sha256": "fc82f9e35ce5223c",
+      "advice_zh": "增长趋势"
+    },
+    {
+      "name": "arrow-trend-down",
+      "name_zh": "下降趋势",
+      "tags_zh": [
+        "下降",
+        "衰减"
+      ],
+      "label": "Arrow Trend Down",
+      "unicode": "e097",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "arrow-trend-down.svg",
+      "sha256": "16f447577959690f",
+      "advice_zh": "衰减趋势"
+    },
+    {
+      "name": "arrows-left-right",
+      "name_zh": "左右互换",
+      "tags_zh": [
+        "互换",
+        "转换",
+        "可逆"
+      ],
+      "label": "Arrows Left Right",
+      "unicode": "f07e",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "arrows-left-right.svg",
+      "sha256": "d332b3daf8ae6b1a",
+      "advice_zh": "可逆过程"
+    },
+    {
+      "name": "arrows-up-down",
+      "name_zh": "上下调整",
+      "tags_zh": [
+        "调整",
+        "范围"
+      ],
+      "label": "Arrows Up Down",
+      "unicode": "f07d",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        320,
+        512
+      ],
+      "file": "arrows-up-down.svg",
+      "sha256": "e218bc78d6b3ec82",
+      "advice_zh": "范围标记"
+    },
+    {
+      "name": "arrows-rotate",
+      "name_zh": "循环",
+      "tags_zh": [
+        "循环",
+        "迭代",
+        "反馈"
+      ],
+      "label": "Arrows Rotate",
+      "unicode": "f021",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "arrows-rotate.svg",
+      "sha256": "bd95f349ae9961ba",
+      "advice_zh": "迭代/反馈"
+    },
+    {
+      "name": "arrow-turn-down",
+      "name_zh": "转折向下",
+      "tags_zh": [
+        "转折",
+        "分支"
+      ],
+      "label": "Arrow Turn Down",
+      "unicode": "f149",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "file": "arrow-turn-down.svg",
+      "sha256": "e5d9648cbe21c0db",
+      "advice_zh": "分支流程"
+    },
+    {
+      "name": "rotate",
+      "name_zh": "旋转",
+      "tags_zh": [
+        "旋转",
+        "转动",
+        "角速度"
+      ],
+      "label": "Rotate",
+      "unicode": "f2f1",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "rotate.svg",
+      "sha256": "76b351de535d7ad5",
+      "advice_zh": "转动"
+    },
+    {
+      "name": "rotate-right",
+      "name_zh": "顺时针",
+      "tags_zh": [
+        "顺时针",
+        "转向"
+      ],
+      "label": "Rotate Right",
+      "unicode": "f2f9",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "rotate-right.svg",
+      "sha256": "9e5f2ca6d98ca208",
+      "advice_zh": "转向"
+    },
+    {
+      "name": "repeat",
+      "name_zh": "重复",
+      "tags_zh": [
+        "重复",
+        "周期"
+      ],
+      "label": "Repeat",
+      "unicode": "f363",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "repeat.svg",
+      "sha256": "0edd468a030dddc3",
+      "advice_zh": "周期"
+    },
+    {
+      "name": "diagram-project",
+      "name_zh": "项目图",
+      "tags_zh": [
+        "结构",
+        "框架",
+        "分解"
+      ],
+      "label": "Diagram Project",
+      "unicode": "f542",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "diagram-project.svg",
+      "sha256": "2d73bc2e8897f8d0",
+      "advice_zh": "结构分解"
+    },
+    {
+      "name": "diagram-successor",
+      "name_zh": "后继图",
+      "tags_zh": [
+        "流程",
+        "后继",
+        "步骤"
+      ],
+      "label": "Diagram Successor",
+      "unicode": "e47a",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "diagram-successor.svg",
+      "sha256": "01735473a568150f",
+      "advice_zh": "步骤链"
+    },
+    {
+      "name": "sitemap",
+      "name_zh": "层级图",
+      "tags_zh": [
+        "层级",
+        "结构",
+        "组织"
+      ],
+      "label": "Sitemap",
+      "unicode": "f0e8",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "sitemap.svg",
+      "sha256": "8baac363313681f2",
+      "advice_zh": "层级结构"
+    },
+    {
+      "name": "timeline",
+      "name_zh": "时间线",
+      "tags_zh": [
+        "时间线",
+        "历程",
+        "阶段"
+      ],
+      "label": "Timeline",
+      "unicode": "e29c",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        640,
+        512
+      ],
+      "file": "timeline.svg",
+      "sha256": "f771ff2bbd6b09f7",
+      "advice_zh": "时间轴"
+    },
+    {
+      "name": "list-ol",
+      "name_zh": "有序列表",
+      "tags_zh": [
+        "列表",
+        "编号",
+        "步骤"
+      ],
+      "label": "List Ol",
+      "unicode": "f0cb",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "list-ol.svg",
+      "sha256": "dd6fe62edbf78111",
+      "advice_zh": "步骤编号"
+    },
+    {
+      "name": "list-check",
+      "name_zh": "清单",
+      "tags_zh": [
+        "清单",
+        "检查",
+        "要点"
+      ],
+      "label": "List Check",
+      "unicode": "f0ae",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "list-check.svg",
+      "sha256": "c457f7079b5ef061",
+      "advice_zh": "核查清单"
+    },
+    {
+      "name": "circle-exclamation",
+      "name_zh": "感叹",
+      "tags_zh": [
+        "注意",
+        "警告",
+        "要点"
+      ],
+      "label": "Circle Exclamation",
+      "unicode": "f06a",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "circle-exclamation.svg",
+      "sha256": "117b4436b35bbb1e",
+      "advice_zh": "⚠ 必须配文字，不单独用"
+    },
+    {
+      "name": "triangle-exclamation",
+      "name_zh": "三角警告",
+      "tags_zh": [
+        "警告",
+        "风险",
+        "异常"
+      ],
+      "label": "Triangle Exclamation",
+      "unicode": "f071",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "triangle-exclamation.svg",
+      "sha256": "6a73b26c9489c234",
+      "advice_zh": "⚠ 必须配文字"
+    },
+    {
+      "name": "circle-check",
+      "name_zh": "对勾",
+      "tags_zh": [
+        "正确",
+        "通过",
+        "确认"
+      ],
+      "label": "Circle Check",
+      "unicode": "f058",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "circle-check.svg",
+      "sha256": "f95e9f3158275d1f",
+      "advice_zh": "必须配文字（色盲不辨红绿）"
+    },
+    {
+      "name": "circle-xmark",
+      "name_zh": "叉",
+      "tags_zh": [
+        "错误",
+        "失败",
+        "排除"
+      ],
+      "label": "Circle Xmark",
+      "unicode": "f057",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "circle-xmark.svg",
+      "sha256": "15162298616fa769",
+      "advice_zh": "必须配文字"
+    },
+    {
+      "name": "circle-info",
+      "name_zh": "信息",
+      "tags_zh": [
+        "说明",
+        "注释",
+        "定义"
+      ],
+      "label": "Circle Info",
+      "unicode": "f05a",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "circle-info.svg",
+      "sha256": "c385619f8137aae0",
+      "advice_zh": "注释"
+    },
+    {
+      "name": "circle-question",
+      "name_zh": "疑问",
+      "tags_zh": [
+        "问题",
+        "待解",
+        "提问"
+      ],
+      "label": "Circle Question",
+      "unicode": "f059",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "circle-question.svg",
+      "sha256": "40e5a429349195fa",
+      "advice_zh": "待解决问题"
+    },
+    {
+      "name": "lightbulb",
+      "name_zh": "灯泡",
+      "tags_zh": [
+        "思路",
+        "假设",
+        "洞见"
+      ],
+      "label": "Lightbulb",
+      "unicode": "f0eb",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "file": "lightbulb.svg",
+      "sha256": "e8c033c3bf7af998",
+      "advice_zh": "假设/洞见（每份 ≤1 次）"
+    },
+    {
+      "name": "star",
+      "name_zh": "星",
+      "tags_zh": [
+        "重点",
+        "亮点",
+        "评分"
+      ],
+      "label": "Star",
+      "unicode": "f005",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "star.svg",
+      "sha256": "accb1fd64a647dbd",
+      "advice_zh": "慎用，易显张扬"
+    },
+    {
+      "name": "flag",
+      "name_zh": "旗",
+      "tags_zh": [
+        "目标",
+        "里程碑"
+      ],
+      "label": "Flag",
+      "unicode": "f024",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "flag.svg",
+      "sha256": "eb4c032d5a6f3ef2",
+      "advice_zh": "里程碑"
+    },
+    {
+      "name": "bullseye",
+      "name_zh": "靶心",
+      "tags_zh": [
+        "目标",
+        "聚焦",
+        "命中"
+      ],
+      "label": "Bullseye",
+      "unicode": "f140",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "bullseye.svg",
+      "sha256": "ceed229e0fd16673",
+      "advice_zh": "聚焦点"
+    },
+    {
+      "name": "crosshairs",
+      "name_zh": "准星",
+      "tags_zh": [
+        "定位",
+        "瞄准",
+        "精确"
+      ],
+      "label": "Crosshairs",
+      "unicode": "f05b",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "crosshairs.svg",
+      "sha256": "85c9f7d2352b7d6e",
+      "advice_zh": "定位"
+    },
+    {
+      "name": "magnifying-glass",
+      "name_zh": "放大镜",
+      "tags_zh": [
+        "放大",
+        "查找",
+        "细节"
+      ],
+      "label": "Magnifying Glass",
+      "unicode": "f002",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "magnifying-glass.svg",
+      "sha256": "d9b413b864eaea7e",
+      "advice_zh": "细节放大"
+    },
+    {
+      "name": "book",
+      "name_zh": "书",
+      "tags_zh": [
+        "文献",
+        "参考",
+        "理论"
+      ],
+      "label": "Book",
+      "unicode": "f02d",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "book.svg",
+      "sha256": "c60a44fce915ef6a",
+      "advice_zh": "文献引用"
+    },
+    {
+      "name": "book-open",
+      "name_zh": "打开的书",
+      "tags_zh": [
+        "阅读",
+        "综述",
+        "文献"
+      ],
+      "label": "Book Open",
+      "unicode": "f518",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "book-open.svg",
+      "sha256": "e5cbb3b827ab2b69",
+      "advice_zh": "综述"
+    },
+    {
+      "name": "file-lines",
+      "name_zh": "文档",
+      "tags_zh": [
+        "文档",
+        "论文",
+        "报告"
+      ],
+      "label": "File Lines",
+      "unicode": "f15c",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "file": "file-lines.svg",
+      "sha256": "0c658763e800503d",
+      "advice_zh": "论文"
+    },
+    {
+      "name": "graduation-cap",
+      "name_zh": "学位帽",
+      "tags_zh": [
+        "学术",
+        "学校",
+        "教育"
+      ],
+      "label": "Graduation Cap",
+      "unicode": "f19d",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        640,
+        512
+      ],
+      "file": "graduation-cap.svg",
+      "sha256": "7aa9bfbc1f8c5e2f",
+      "advice_zh": "学术场合"
+    },
+    {
+      "name": "building-columns",
+      "name_zh": "机构建筑",
+      "tags_zh": [
+        "机构",
+        "学校",
+        "单位"
+      ],
+      "label": "Building Columns",
+      "unicode": "f19c",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "building-columns.svg",
+      "sha256": "1d19f0588c52f01d",
+      "advice_zh": "单位标识（university 非免费款，用此替代）"
+    },
+    {
+      "name": "pen",
+      "name_zh": "笔",
+      "tags_zh": [
+        "写作",
+        "记录",
+        "修改"
+      ],
+      "label": "Pen",
+      "unicode": "f304",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "pen.svg",
+      "sha256": "aedc97a34b8d2c78",
+      "advice_zh": "记录"
+    },
+    {
+      "name": "pen-nib",
+      "name_zh": "笔尖",
+      "tags_zh": [
+        "撰写",
+        "标注"
+      ],
+      "label": "Pen Nib",
+      "unicode": "f5ad",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "pen-nib.svg",
+      "sha256": "260d59b5679dfea9",
+      "advice_zh": "标注"
+    },
+    {
+      "name": "quote-left",
+      "name_zh": "引号",
+      "tags_zh": [
+        "引用",
+        "原文",
+        "引述"
+      ],
+      "label": "Quote Left",
+      "unicode": "f10d",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "quote-left.svg",
+      "sha256": "cf814785ac61bc5c",
+      "advice_zh": "引用原文"
+    },
+    {
+      "name": "fingerprint",
+      "name_zh": "指纹",
+      "tags_zh": [
+        "特征",
+        "标识",
+        "唯一"
+      ],
+      "label": "Fingerprint",
+      "unicode": "f577",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "fingerprint.svg",
+      "sha256": "2650d4452d317a9c",
+      "advice_zh": "特征标识"
+    },
+    {
+      "name": "code",
+      "name_zh": "代码",
+      "tags_zh": [
+        "代码",
+        "程序",
+        "仿真"
+      ],
+      "label": "Code",
+      "unicode": "f121",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        640,
+        512
+      ],
+      "file": "code.svg",
+      "sha256": "8975ede25d1e8bc0",
+      "advice_zh": "数值仿真"
+    },
+    {
+      "name": "gear",
+      "name_zh": "齿轮",
+      "tags_zh": [
+        "参数",
+        "设置",
+        "机制"
+      ],
+      "label": "Gear",
+      "unicode": "f013",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "gear.svg",
+      "sha256": "f42004c341347aa8",
+      "advice_zh": "参数/机制"
+    },
+    {
+      "name": "cubes",
+      "name_zh": "立方堆",
+      "tags_zh": [
+        "结构",
+        "晶体",
+        "多体"
+      ],
+      "label": "Cubes",
+      "unicode": "f1b3",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "cubes.svg",
+      "sha256": "5480caf7d6b69ffc",
+      "advice_zh": "晶体/多体"
+    },
+    {
+      "name": "layer-group",
+      "name_zh": "图层",
+      "tags_zh": [
+        "分层",
+        "多层",
+        "叠加"
+      ],
+      "label": "Layer Group",
+      "unicode": "f5fd",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "layer-group.svg",
+      "sha256": "3b4897ddd0cc49de",
+      "advice_zh": "分层结构"
+    },
+    {
+      "name": "object-group",
+      "name_zh": "组合",
+      "tags_zh": [
+        "组合",
+        "分组",
+        "整体"
+      ],
+      "label": "Object Group",
+      "unicode": "f247",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        576,
+        512
+      ],
+      "file": "object-group.svg",
+      "sha256": "9ab24db19476aca5",
+      "advice_zh": "分组"
+    },
+    {
+      "name": "shapes",
+      "name_zh": "形状",
+      "tags_zh": [
+        "形状",
+        "几何",
+        "构造"
+      ],
+      "label": "Shapes",
+      "unicode": "f61f",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "shapes.svg",
+      "sha256": "3c4cde17bfee50de",
+      "advice_zh": "几何"
+    },
+    {
+      "name": "vector-square",
+      "name_zh": "矢量框",
+      "tags_zh": [
+        "矢量",
+        "边界",
+        "域"
+      ],
+      "label": "Vector Square",
+      "unicode": "f5cb",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "vector-square.svg",
+      "sha256": "256e73675d7a41ff",
+      "advice_zh": "边界/域"
+    },
+    {
+      "name": "bezier-curve",
+      "name_zh": "贝塞尔",
+      "tags_zh": [
+        "曲线",
+        "拟合",
+        "插值"
+      ],
+      "label": "Bezier Curve",
+      "unicode": "f55b",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        640,
+        512
+      ],
+      "file": "bezier-curve.svg",
+      "sha256": "1b2eb92594fa4572",
+      "advice_zh": "拟合曲线"
+    },
+    {
+      "name": "cube",
+      "name_zh": "立方体",
+      "tags_zh": [
+        "三维",
+        "立体",
+        "体元"
+      ],
+      "label": "Cube",
+      "unicode": "f1b2",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "file": "cube.svg",
+      "sha256": "73846cc4211130e0",
+      "advice_zh": "三维示意"
+    },
+    {
+      "name": "draw-polygon",
+      "name_zh": "多边形",
+      "tags_zh": [
+        "多边形",
+        "区域"
+      ],
+      "label": "Draw Polygon",
+      "unicode": "f5ee",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "file": "draw-polygon.svg",
+      "sha256": "032fd20a7b22ca6a",
+      "advice_zh": "区域"
+    },
+    {
+      "name": "object-ungroup",
+      "name_zh": "解组",
+      "tags_zh": [
+        "拆分",
+        "分解"
+      ],
+      "label": "Object Ungroup",
+      "unicode": "f248",
+      "style": "solid",
+      "viewBox": [
+        0,
+        0,
+        640,
+        512
+      ],
+      "file": "object-ungroup.svg",
+      "sha256": "3b2f1993e546a388",
+      "advice_zh": "分解"
+    }
+  ]
+}

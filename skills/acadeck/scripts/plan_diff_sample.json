@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "derived_from_deck": false,
+  "note": "diff_to_plan.py 的离线夹具，配合 diff_sample.json 造出的两页 deck 使用。bbox 单位是 pt（现场约定，page_session.py 同单位）。",
+  "deck": {
+    "title": "段长与条纹分辨率（diff 夹具）",
+    "occasion": "cupt-regional-defense",
+    "audience_baseline": "物理专业本科三年级",
+    "canvas_in": [13.333, 7.5]
+  },
+  "logical_pages": [
+    {
+      "id": "L1",
+      "page_number": 1,
+      "title": "封面",
+      "claim": "这是一份关于分辨率瓶颈的实验报告",
+      "role": "cover",
+      "physical_slides": [
+        {
+          "id": "1.0",
+          "role": "cover",
+          "shows_page_number": false,
+          "elements": [
+            {"id": "title", "kind": "text", "name": "#s1-title",
+             "bbox": [60.0, 54.0, 620.0, 70.0], "text": "测量段长度对条纹分辨率的影响"},
+            {"id": "sub", "kind": "text", "name": "#s1-sub",
+             "bbox": [60.0, 148.0, 420.0, 28.0], "text": "物理学院 · 2026"},
+            {"id": "rule", "kind": "line", "name": "deco-rule", "bbox": [60.0, 134.0, 620.0, 2.0]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "page_number": 2,
+      "title": "结论",
+      "claim": "条纹间距与测量段长度成反比",
+      "role": "result",
+      "physical_slides": [
+        {
+          "id": "2.0",
+          "role": "result",
+          "shows_page_number": true,
+          "elements": [
+            {"id": "rig", "kind": "picture", "name": "fig-rig", "bbox": [60.0, 90.0, 300.0, 180.0]},
+            {"id": "claim", "kind": "text", "name": "#s2-claim",
+             "bbox": [400.0, 110.0, 500.0, 60.0], "text": "条纹间距与测量段长度成反比"}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "title": "PpEntryEffect: COM 值 ↔ OOXML 映射（实测标定）",
+  "what_this_is": "transitions.json 只描述 OOXML 元素；这份文件补上 COM 侧需要的 PpEntryEffect 数值。数值不是查来的，是让 PowerPoint 自己回答的：设 EntryEffect → 读回 → 看它写出了什么 XML。",
+  "method": "probe_transitions.py：对每个候选值 set → readback → unzip slide XML → 记录实际元素。被改写的值记为 requested_vs_effective。",
+  "entries": [
+    {"com_value": 257,  "enum": "ppEffectCut",        "xml": "<p:cut/>",      "note": "章节硬切换；requested 3844(ppEffectAppear) 会被静默改写为 257"},
+    {"com_value": 1793, "enum": "ppEffectFade",       "xml": "<p:fade/>",     "note": "淡入；content 页常用"},
+    {"com_value": 258,  "enum": "ppEffectCutThroughBlack", "xml": "<p:cut thruBlk=\"1\"/>", "note": "经黑场切换"},
+    {"com_value": 3844, "enum": "ppEffectAppear",     "xml": "<p:cut/>",      "note": "请求值；实际落地为 257"},
+    {"com_value": 3845, "enum": "ppEffectCircleOut",  "xml": "<p:circle/>",   "note": "圆形reveal；慎用"},
+    {"com_value": 3852, "enum": "ppEffectPush",       "xml": "<p:push/>",     "note": "方向 push"},
+    {"com_value": 3860, "enum": "ppEffectWheel",      "xml": "<p:wheel/>",    "note": "轮盘"},
+    {"com_value": 3861, "enum": "ppEffectWipe",       "xml": "<p:wipe/>",     "note": "擦除"},
+    {"com_value": 3954, "enum": "ppEffectMorphByObject", "xml": "<p159:morph option=\"byObject\"/>", "note": "平滑切换；3774 在本机构建被拒（0x80070057）"}
+  ],
+  "do_not_guess": "不要把 3774 当 morph，也不要用 3844 想要 appear——它会被改写。任何新值都必须先 probe 再写进脚本。"
+}

@@ -1,0 +1,618 @@
+[
+  {
+    "id": "acad-cud-base",
+    "name_zh": "CUD 基线·通用学术底",
+    "use_case": "通用学术报告 / 文献汇报：以 Okabe-Ito 色盲友好色为骨架，实验点与理论线一眼可分。",
+    "roles": {
+      "paper": "#FAFAF7",
+      "ink": "#1B1B1B",
+      "muted": "#575757",
+      "accent": "#00629B",
+      "data_theory": "#00629B",
+      "data_exp": "#C24E00",
+      "data_error": "#6E7B85",
+      "warn": "#9A5200"
+    },
+    "dark_variant": {
+      "paper": "#15181D",
+      "ink": "#E9EBEE",
+      "muted": "#A9B1BA",
+      "accent": "#56B4E9",
+      "data_theory": "#6FC0E8",
+      "data_exp": "#F08A4B",
+      "data_error": "#7C8A94",
+      "warn": "#E0A33C"
+    },
+    "gradients": [
+      {
+        "from": "#FAFAF7",
+        "to": "#ECF2F2",
+        "angle": 90,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "page-wash",
+        "kind": "surface",
+        "note": "内容页底的极轻洗色；只做背景，不可当作分割线或色块"
+      },
+      {
+        "from": "#1C2933",
+        "to": "#15181D",
+        "angle": 135,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "cover-veil",
+        "kind": "surface",
+        "note": "深色封面页的纵向渐隐；只允许同色系明度变化"
+      },
+      {
+        "from": "#00629B",
+        "to": "#468DB5",
+        "angle": 0,
+        "stops": [
+          0.0,
+          1.0
+        ],
+        "name": "accent-rule",
+        "kind": "detail",
+        "note": "标题左侧细色条 / 章节页横条；横向单色渐隐"
+      }
+    ],
+    "contrast": {
+      "body_bg": 16.47,
+      "title_bg": 16.47,
+      "muted_bg": 6.91,
+      "accent_bg": 6.24,
+      "data_min_bg": 4.15,
+      "dark_body_bg": 14.9,
+      "dark_title_bg": 14.9,
+      "dark_muted_bg": 8.21,
+      "dark_accent_bg": 7.71,
+      "dark_data_min_bg": 5.02
+    }
+  },
+  {
+    "id": "acad-cryo",
+    "name_zh": "低温冷青·凝聚态",
+    "use_case": "低温物理 / 凝聚态 / 输运测量：冷青作主色，实验点用暗赭色，避免红绿并置。",
+    "roles": {
+      "paper": "#F7FAFA",
+      "ink": "#0F1D22",
+      "muted": "#4C5F66",
+      "accent": "#0E6B72",
+      "data_theory": "#0E6B72",
+      "data_exp": "#A1521B",
+      "data_error": "#6C8087",
+      "warn": "#8E3B2E"
+    },
+    "dark_variant": {
+      "paper": "#0F171A",
+      "ink": "#E6EDEF",
+      "muted": "#9FB2B8",
+      "accent": "#4FB3B8",
+      "data_theory": "#57BCC1",
+      "data_exp": "#E8965A",
+      "data_error": "#7C8F95",
+      "warn": "#E08A72"
+    },
+    "gradients": [
+      {
+        "from": "#F7FAFA",
+        "to": "#EAF2F3",
+        "angle": 90,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "page-wash",
+        "kind": "surface",
+        "note": "内容页底的极轻洗色；只做背景，不可当作分割线或色块"
+      },
+      {
+        "from": "#16282B",
+        "to": "#0F171A",
+        "angle": 135,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "cover-veil",
+        "kind": "surface",
+        "note": "深色封面页的纵向渐隐；只允许同色系明度变化"
+      },
+      {
+        "from": "#0E6B72",
+        "to": "#4F9398",
+        "angle": 0,
+        "stops": [
+          0.0,
+          1.0
+        ],
+        "name": "accent-rule",
+        "kind": "detail",
+        "note": "标题左侧细色条 / 章节页横条；横向单色渐隐"
+      }
+    ],
+    "contrast": {
+      "body_bg": 16.41,
+      "title_bg": 16.41,
+      "muted_bg": 6.38,
+      "accent_bg": 5.95,
+      "data_min_bg": 3.94,
+      "dark_body_bg": 15.31,
+      "dark_title_bg": 15.31,
+      "dark_muted_bg": 8.24,
+      "dark_accent_bg": 7.32,
+      "dark_data_min_bg": 5.37
+    }
+  },
+  {
+    "id": "acad-optics",
+    "name_zh": "光学暖纸·琥珀强调",
+    "use_case": "光学 / 激光 / 干涉衍射：暖白纸感底，深琥珀作强调，深靛蓝画理论曲线。",
+    "roles": {
+      "paper": "#FDFBF6",
+      "ink": "#1A1611",
+      "muted": "#5C5346",
+      "accent": "#8A5200",
+      "data_theory": "#24446E",
+      "data_exp": "#8A5200",
+      "data_error": "#7A7264",
+      "warn": "#96321F"
+    },
+    "dark_variant": {
+      "paper": "#14120E",
+      "ink": "#ECE7DE",
+      "muted": "#B0A695",
+      "accent": "#D9A24A",
+      "data_theory": "#7FA8D4",
+      "data_exp": "#D9A24A",
+      "data_error": "#8C8375",
+      "warn": "#E07A5F"
+    },
+    "gradients": [
+      {
+        "from": "#FDFBF6",
+        "to": "#F7F2E8",
+        "angle": 90,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "page-wash",
+        "kind": "surface",
+        "note": "内容页底的极轻洗色；只做背景，不可当作分割线或色块"
+      },
+      {
+        "from": "#2A2215",
+        "to": "#14120E",
+        "angle": 135,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "cover-veil",
+        "kind": "surface",
+        "note": "深色封面页的纵向渐隐；只允许同色系明度变化"
+      },
+      {
+        "from": "#8A5200",
+        "to": "#AA8145",
+        "angle": 0,
+        "stops": [
+          0.0,
+          1.0
+        ],
+        "name": "accent-rule",
+        "kind": "detail",
+        "note": "标题左侧细色条 / 章节页横条；横向单色渐隐"
+      }
+    ],
+    "contrast": {
+      "body_bg": 17.4,
+      "title_bg": 17.4,
+      "muted_bg": 7.3,
+      "accent_bg": 6.18,
+      "data_min_bg": 4.6,
+      "dark_body_bg": 15.19,
+      "dark_title_bg": 15.19,
+      "dark_muted_bg": 7.78,
+      "dark_accent_bg": 8.21,
+      "dark_data_min_bg": 5.0
+    }
+  },
+  {
+    "id": "acad-theory",
+    "name_zh": "石墨推演·理论解析",
+    "use_case": "理论推导 / 公式为主：几乎无彩色，只用一处靛蓝强调，把注意力留给公式本身。",
+    "roles": {
+      "paper": "#FBFBFC",
+      "ink": "#17191D",
+      "muted": "#54595F",
+      "accent": "#33456B",
+      "data_theory": "#33456B",
+      "data_exp": "#7A5A3A",
+      "data_error": "#6F757E",
+      "warn": "#9B3A28"
+    },
+    "dark_variant": {
+      "paper": "#121419",
+      "ink": "#E8EAEE",
+      "muted": "#A6ACB5",
+      "accent": "#8EA6CC",
+      "data_theory": "#8EA6CC",
+      "data_exp": "#C79A6A",
+      "data_error": "#7B818A",
+      "warn": "#DB8370"
+    },
+    "gradients": [
+      {
+        "from": "#FBFBFC",
+        "to": "#F0F1F4",
+        "angle": 90,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "page-wash",
+        "kind": "surface",
+        "note": "内容页底的极轻洗色；只做背景，不可当作分割线或色块"
+      },
+      {
+        "from": "#20242D",
+        "to": "#121419",
+        "angle": 135,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "cover-veil",
+        "kind": "surface",
+        "note": "深色封面页的纵向渐隐；只允许同色系明度变化"
+      },
+      {
+        "from": "#33456B",
+        "to": "#6B7894",
+        "angle": 0,
+        "stops": [
+          0.0,
+          1.0
+        ],
+        "name": "accent-rule",
+        "kind": "detail",
+        "note": "标题左侧细色条 / 章节页横条；横向单色渐隐"
+      }
+    ],
+    "contrast": {
+      "body_bg": 17.02,
+      "title_bg": 17.02,
+      "muted_bg": 6.83,
+      "accent_bg": 9.21,
+      "data_min_bg": 4.49,
+      "dark_body_bg": 15.3,
+      "dark_title_bg": 15.3,
+      "dark_muted_bg": 8.06,
+      "dark_accent_bg": 7.44,
+      "dark_data_min_bg": 4.69
+    }
+  },
+  {
+    "id": "acad-materials",
+    "name_zh": "材料灰绿·晶体结构",
+    "use_case": "材料 / 晶体 / 结构表征：低饱和深绿主色配合暗赭实验点，适合 XRD、SEM 图旁注。",
+    "roles": {
+      "paper": "#F9FAF7",
+      "ink": "#131A15",
+      "muted": "#4E5A50",
+      "accent": "#2C6046",
+      "data_theory": "#2C6046",
+      "data_exp": "#8E5A1E",
+      "data_error": "#6B776C",
+      "warn": "#9A3327"
+    },
+    "dark_variant": {
+      "paper": "#101613",
+      "ink": "#E7EDE8",
+      "muted": "#A3B0A5",
+      "accent": "#6FBF95",
+      "data_theory": "#6FBF95",
+      "data_exp": "#D9A15C",
+      "data_error": "#7C8A7E",
+      "warn": "#E08A78"
+    },
+    "gradients": [
+      {
+        "from": "#F9FAF7",
+        "to": "#EEF2ED",
+        "angle": 90,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "page-wash",
+        "kind": "surface",
+        "note": "内容页底的极轻洗色；只做背景，不可当作分割线或色块"
+      },
+      {
+        "from": "#1A2921",
+        "to": "#101613",
+        "angle": 135,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "cover-veil",
+        "kind": "surface",
+        "note": "深色封面页的纵向渐隐；只允许同色系明度变化"
+      },
+      {
+        "from": "#2C6046",
+        "to": "#658B78",
+        "angle": 0,
+        "stops": [
+          0.0,
+          1.0
+        ],
+        "name": "accent-rule",
+        "kind": "detail",
+        "note": "标题左侧细色条 / 章节页横条；横向单色渐隐"
+      }
+    ],
+    "contrast": {
+      "body_bg": 16.9,
+      "title_bg": 16.9,
+      "muted_bg": 6.91,
+      "accent_bg": 6.99,
+      "data_min_bg": 4.47,
+      "dark_body_bg": 15.42,
+      "dark_title_bg": 15.42,
+      "dark_muted_bg": 8.12,
+      "dark_accent_bg": 8.34,
+      "dark_data_min_bg": 5.05
+    }
+  },
+  {
+    "id": "acad-plasma",
+    "name_zh": "放电品红·等离子体诊断",
+    "use_case": "等离子体 / 放电 / 光谱诊断：靛蓝画理论、低饱和品红标实验，刻意回避紫到蓝的渐变。",
+    "roles": {
+      "paper": "#FAF9FA",
+      "ink": "#1A1519",
+      "muted": "#58505A",
+      "accent": "#7A2E55",
+      "data_theory": "#2C4A78",
+      "data_exp": "#7A2E55",
+      "data_error": "#6E6670",
+      "warn": "#97401F"
+    },
+    "dark_variant": {
+      "paper": "#15121A",
+      "ink": "#EDE7EC",
+      "muted": "#B2A7B0",
+      "accent": "#D278A6",
+      "data_theory": "#86A8D9",
+      "data_exp": "#D278A6",
+      "data_error": "#7F7683",
+      "warn": "#E08A5A"
+    },
+    "gradients": [
+      {
+        "from": "#FAF9FA",
+        "to": "#F3EEF1",
+        "angle": 90,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "page-wash",
+        "kind": "surface",
+        "note": "内容页底的极轻洗色；只做背景，不可当作分割线或色块"
+      },
+      {
+        "from": "#2A1D29",
+        "to": "#15121A",
+        "angle": 135,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "cover-veil",
+        "kind": "surface",
+        "note": "深色封面页的纵向渐隐；只允许同色系明度变化"
+      },
+      {
+        "from": "#7A2E55",
+        "to": "#9E6783",
+        "angle": 0,
+        "stops": [
+          0.0,
+          1.0
+        ],
+        "name": "accent-rule",
+        "kind": "detail",
+        "note": "标题左侧细色条 / 章节页横条；横向单色渐隐"
+      }
+    ],
+    "contrast": {
+      "body_bg": 17.16,
+      "title_bg": 17.16,
+      "muted_bg": 7.38,
+      "accent_bg": 8.51,
+      "data_min_bg": 5.27,
+      "dark_body_bg": 15.21,
+      "dark_title_bg": 15.21,
+      "dark_muted_bg": 7.98,
+      "dark_accent_bg": 6.16,
+      "dark_data_min_bg": 4.25
+    }
+  },
+  {
+    "id": "acad-dense",
+    "name_zh": "多曲线数据密集图",
+    "use_case": "一张图里 4 条以上曲线：纯白底加深蓝 / 深橙 / 中性灰三段式，保证打印成灰度仍可区分。",
+    "roles": {
+      "paper": "#FFFFFF",
+      "ink": "#16181B",
+      "muted": "#525860",
+      "accent": "#0B5394",
+      "data_theory": "#0B5394",
+      "data_exp": "#B45309",
+      "data_error": "#6B7280",
+      "warn": "#9C2B1B"
+    },
+    "dark_variant": {
+      "paper": "#101318",
+      "ink": "#E9ECF0",
+      "muted": "#A7AEB8",
+      "accent": "#6FA8DC",
+      "data_theory": "#6FA8DC",
+      "data_exp": "#E0A458",
+      "data_error": "#7B828C",
+      "warn": "#DB7A6A"
+    },
+    "gradients": [
+      {
+        "from": "#FFFFFF",
+        "to": "#F2F6F9",
+        "angle": 90,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "page-wash",
+        "kind": "surface",
+        "note": "内容页底的极轻洗色；只做背景，不可当作分割线或色块"
+      },
+      {
+        "from": "#1A232E",
+        "to": "#101318",
+        "angle": 135,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "cover-veil",
+        "kind": "surface",
+        "note": "深色封面页的纵向渐隐；只允许同色系明度变化"
+      },
+      {
+        "from": "#0B5394",
+        "to": "#4F83B2",
+        "angle": 0,
+        "stops": [
+          0.0,
+          1.0
+        ],
+        "name": "accent-rule",
+        "kind": "detail",
+        "note": "标题左侧细色条 / 章节页横条；横向单色渐隐"
+      }
+    ],
+    "contrast": {
+      "body_bg": 17.79,
+      "title_bg": 17.79,
+      "muted_bg": 7.18,
+      "accent_bg": 7.84,
+      "data_min_bg": 4.83,
+      "dark_body_bg": 15.71,
+      "dark_title_bg": 15.71,
+      "dark_muted_bg": 8.32,
+      "dark_accent_bg": 7.36,
+      "dark_data_min_bg": 4.8
+    }
+  },
+  {
+    "id": "acad-cupt-hall",
+    "name_zh": "CUPT 答辩大屏·最高对比",
+    "use_case": "CUPT / 学术答辩投影：纯白或近黑底加深墨蓝主色，投影仪与录屏下都不掉字。",
+    "roles": {
+      "paper": "#FFFFFF",
+      "ink": "#101010",
+      "muted": "#4A4A4A",
+      "accent": "#123A63",
+      "data_theory": "#123A63",
+      "data_exp": "#A63A12",
+      "data_error": "#606A74",
+      "warn": "#8E2A16"
+    },
+    "dark_variant": {
+      "paper": "#0C0F14",
+      "ink": "#F2F4F7",
+      "muted": "#B4BBC4",
+      "accent": "#7FB3E0",
+      "data_theory": "#7FB3E0",
+      "data_exp": "#E89A6A",
+      "data_error": "#7D858F",
+      "warn": "#E08A78"
+    },
+    "gradients": [
+      {
+        "from": "#FFFFFF",
+        "to": "#F2F4F6",
+        "angle": 90,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "page-wash",
+        "kind": "surface",
+        "note": "内容页底的极轻洗色；只做背景，不可当作分割线或色块"
+      },
+      {
+        "from": "#19212A",
+        "to": "#0C0F14",
+        "angle": 135,
+        "stops": [
+          0.0,
+          0.55,
+          1.0
+        ],
+        "name": "cover-veil",
+        "kind": "surface",
+        "note": "深色封面页的纵向渐隐；只允许同色系明度变化"
+      },
+      {
+        "from": "#123A63",
+        "to": "#54718F",
+        "angle": 0,
+        "stops": [
+          0.0,
+          1.0
+        ],
+        "name": "accent-rule",
+        "kind": "detail",
+        "note": "标题左侧细色条 / 章节页横条；横向单色渐隐"
+      }
+    ],
+    "contrast": {
+      "body_bg": 19.03,
+      "title_bg": 19.03,
+      "muted_bg": 8.86,
+      "accent_bg": 11.6,
+      "data_min_bg": 5.51,
+      "dark_body_bg": 17.42,
+      "dark_title_bg": 17.42,
+      "dark_muted_bg": 9.91,
+      "dark_accent_bg": 8.62,
+      "dark_data_min_bg": 5.14
+    }
+  }
+]

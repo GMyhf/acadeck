@@ -1,0 +1,26 @@
+{
+  "deck": "output/example.pptx",
+  "round": 1,
+  "pages_reviewed": 8,
+  "findings": [
+    {
+      "page": 5,
+      "severity": "warn",
+      "category": "V3 公式",
+      "example": "bad-math",
+      "where": "页脚图注第一行",
+      "problem": "字符拼的根号与上方原生公式并存",
+      "evidence": "p05.png 根号只有钩没有横线",
+      "fix": "改用行内 OMML"
+    },
+    {
+      "page": 9,
+      "severity": "tip",
+      "category": "V6 图",
+      "example": "n/a",
+      "problem": "插图与正文距离略近",
+      "fix": "留 24pt 间距"
+    }
+  ],
+  "summary": "1 页必修（p5），1 页可选。"
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "acadeck.diff-fixture/1",
+  "why": "S6.5 回灌的离线夹具：两页 deck，after 版把第 1 页标题改写、把第 2 页的图挪 40/-18pt。snapshot_deck.py ×2 + diff_deck.py 必须报出这两处，且页号正确。",
+  "template": "assets/templates/ppttemplate-minimal-green-16x9.pptx",
+  "canvas_pt": [959.98, 540.0],
+  "pages": [
+    {
+      "page": 1,
+      "layout": "title",
+      "elements": [
+        {
+          "shape_id": 2,
+          "name": "#s1-title",
+          "kind": "text",
+          "placeholder": "ctrTitle",
+          "bbox_pt": [60.0, 54.0, 620.0, 70.0],
+          "text": "测量段长度对条纹分辨率的影响",
+          "size_pt": 30,
+          "bold": true,
+          "color": "1F2937"
+        },
+        {
+          "shape_id": 3,
+          "name": "#s1-sub",
+          "kind": "text",
+          "bbox_pt": [60.0, 148.0, 420.0, 28.0],
+          "text": "物理学院 · 2026",
+          "size_pt": 16,
+          "color": "5C5C5C"
+        },
+        {
+          "shape_id": 4,
+          "name": "deco-rule",
+          "kind": "line",
+          "bbox_pt": [60.0, 134.0, 620.0, 2.0],
+          "line_pt": 2.0,
+          "line_color": "2F6B4F"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "layout": "blank",
+      "elements": [
+        {
+          "shape_id": 2,
+          "name": "fig-rig",
+          "kind": "picture",
+          "bbox_pt": [60.0, 90.0, 300.0, 180.0]
+        },
+        {
+          "shape_id": 3,
+          "name": "#s2-claim",
+          "kind": "text",
+          "bbox_pt": [400.0, 110.0, 500.0, 60.0],
+          "text": "条纹间距与测量段长度成反比",
+          "size_pt": 22,
+          "bold": true,
+          "color": "1F2937"
+        },
+        {
+          "shape_id": 4,
+          "name": "tbl-kpi",
+          "kind": "table",
+          "bbox_pt": [400.0, 220.0, 470.0, 150.0],
+          "rows": [["段长 mm", "条纹数"], ["4.0", "12"], ["2.0", "24"]]
+        }
+      ]
+    }
+  ],
+  "after": [
+    {"op": "set_text", "page": 1, "name": "#s1-title", "text": "段长减半，条纹数真的翻倍吗"},
+    {"op": "move", "page": 2, "name": "fig-rig", "dx_pt": 40.0, "dy_pt": -18.0}
+  ],
+  "variants": {
+    "renumbered": {
+      "id_offset": 100,
+      "why": "id 全变、名字不变（PowerPoint 重存后的常见形态）→ 期望 by_name 配对"
+    },
+    "renamed": {
+      "id_offset": 100,
+      "name_prefix": "Shape-",
+      "why": "id 与名字都变、几何未变 → 期望退到 by_position 配对，仍报得出改动"
+    }
+  },
+  "expect": {
+    "base": {
+      "changed": [
+        {"page": 1, "name": "#s1-title", "pair_method": "by_id", "field": "text",
+         "from": "测量段长度对条纹分辨率的影响", "to": "段长减半，条纹数真的翻倍吗",
+         "is_title": true}
+      ],
+      "moved": [
+        {"page": 2, "name": "fig-rig", "pair_method": "by_id",
+         "dx_pt": 40.0, "dy_pt": -18.0, "dw_pt": 0.0, "dh_pt": 0.0}
+      ],
+      "added": [],
+      "removed": [],
+      "changed_pages": [1, 2]
+    },
+    "renumbered": {"pair_method": "by_name"},
+    "renamed": {"pair_method": "by_position"}
+  }
+}

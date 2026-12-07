@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-30",
+  "how_to_use": "先用 list_usable_layouts 挑版式（placeholder_count>0），再 add_blank_pages 建空页；脚本只建空页，不生成内容。",
+  "must_do": [
+    "非 16:9 的模板先 open_skeleton 归一页尺寸",
+    "版式名不可信，按 placeholder_count 选",
+    "首个母版常为空心（装饰形状=0），预览里的样子来自示例页不是母版",
+    "AddSlide 只落地标题/正文占位符，页码/页脚要另画"
+  ],
+  "templates": [
+    {
+      "id": "ppttemplate-minimal-green-16x9",
+      "file": "ppttemplate-minimal-green-16x9.pptx",
+      "org": "ppttemplate.ai",
+      "license": "CC BY 4.0",
+      "verdict": "usable",
+      "is_16_9": true,
+      "usable_layouts": 11,
+      "total_layouts": 11,
+      "good_for": "绿灰低饱和；11 版式均有占位符，但**版式无装饰**，建空页是纯白底",
+      "attribution_required": true
+    },
+    {
+      "id": "ppttemplate-biology-lab-16x9",
+      "file": "ppttemplate-biology-lab-16x9.pptx",
+      "org": "ppttemplate.ai",
+      "license": "CC BY 4.0",
+      "verdict": "usable",
+      "is_16_9": true,
+      "usable_layouts": 11,
+      "total_layouts": 11,
+      "good_for": "实验类结构；11 版式有占位符，**版式无装饰**，观感在示例页",
+      "attribution_required": true
+    },
+    {
+      "id": "ppttemplate-earthy-thesis-16x9",
+      "file": "ppttemplate-earthy-thesis-16x9.pptx",
+      "org": "ppttemplate.ai",
+      "license": "CC BY 4.0",
+      "verdict": "usable",
+      "is_16_9": true,
+      "usable_layouts": 11,
+      "total_layouts": 11,
+      "good_for": "暖中性色；11 版式有占位符，**版式无装饰**",
+      "attribution_required": true
+    }
+  ],
+  "policy": "模板必须：16:9、无校徽/机构 logo、许可证允许再分发、能被 Microsoft PowerPoint 正常打开。含校徽的一律 retired。"
+}

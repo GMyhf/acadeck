@@ -1,0 +1,55 @@
+{
+  "page": 6,
+  "gap_pt": 16,
+  "blocks": [
+    {
+      "id": "title-rail",
+      "col": 3,
+      "span": 6,
+      "content": {
+        "title": "主要结果"
+      }
+    },
+    {
+      "id": "kpi-row",
+      "col": 3,
+      "span": 6,
+      "y": 118,
+      "height_pt": 150,
+      "content": {
+        "kpis": [
+          {
+            "value": "3.2×",
+            "label": "分辨率提升"
+          },
+          {
+            "value": "12%",
+            "label": "信噪比损失"
+          },
+          {
+            "value": "4 mm",
+            "label": "测量段长度"
+          }
+        ]
+      }
+    },
+    {
+      "id": "body-paragraph",
+      "col": 3,
+      "span": 6,
+      "y": 300,
+      "content": {
+        "body": "条纹密度提高，等效分辨率 ×3.2。\n信噪比仅降 12%，靠像差校正补回。\n整套改造不增加硬件成本。"
+      }
+    },
+    {
+      "id": "claim-line",
+      "col": 3,
+      "span": 6,
+      "y": 440,
+      "content": {
+        "claim": "代价远小于收益"
+      }
+    }
+  ]
+}

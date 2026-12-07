@@ -1,0 +1,11 @@
+{
+  "page": 4,
+  "gap_pt": 16,
+  "blocks": [
+    {"id": "title-rail", "col": 3, "span": 6, "content": {"title": "装置与测量段"}},
+    {"id": "claim-line", "col": 3, "span": 6, "content": {"claim": "测量段越短，能分辨的条纹越密"}},
+    {"id": "figure-callouts", "col": 0, "span": 12, "y": 150,
+     "content": {"figure": "<pictures/rig.png>",
+                 "callouts": ["激光器 632.8 nm", "透镜 f=80 mm", "测量段 L=4 mm"]}}
+  ]
+}

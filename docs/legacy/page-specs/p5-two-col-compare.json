@@ -1,0 +1,36 @@
+{
+  "page": 5,
+  "gap_pt": 18,
+  "blocks": [
+    {
+      "id": "title-rail",
+      "col": 3,
+      "span": 6,
+      "content": {
+        "title": "两种测量方案的取舍"
+      }
+    },
+    {
+      "id": "two-col-compare",
+      "col": 3,
+      "span": 6,
+      "y": 115,
+      "height_pt": 285,
+      "content": {
+        "left_head": "缩短测量段",
+        "left_body": "分辨率 ×3.2\n信噪比 −12%\n需重做像差校正",
+        "right_head": "提高相机分辨率",
+        "right_body": "分辨率 ×1.4\n信噪比 −38%\n成本 ×5"
+      }
+    },
+    {
+      "id": "claim-line",
+      "col": 3,
+      "span": 6,
+      "y": 420,
+      "content": {
+        "claim": "同一目标，左栏用几何换，右栏用钱换"
+      }
+    }
+  ]
+}

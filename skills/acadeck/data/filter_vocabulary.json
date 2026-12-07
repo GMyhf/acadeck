@@ -1,0 +1,521 @@
+{
+ "schema_version": 1,
+ "title": "p:animEffect@filter string vocabulary",
+ "what_this_is": "pml.xsd types p:animEffect@filter as xsd:string, so the spec says nothing about which strings PowerPoint accepts. This file is the observed vocabulary: base token, optional parenthesised argument, the presets that emit it, and what it looks like on playback.",
+ "generated_by": "skills/acadeck/scripts/build_vocab.py",
+ "generated_from": {
+  "preset_table": "C:\\Users\\ernes\\.dsh\\skills\\ppt-master\\scripts\\pptx_animation_presets.json",
+  "deck": "D:\\Work\\CUPT\\.recon\\pt\\ppt\\slides"
+ },
+ "counts": {
+  "total": 18,
+  "from_ppt_master": 17,
+  "deck_only": 1,
+  "bases": 15
+ },
+ "syntax": {
+  "attribute": "p:animEffect/@filter",
+  "schema_type": "xsd:string (pml.xsd CT_TLAnimateEffectBehavior) -> unconstrained, must be looked up",
+  "grammar_observed": "<family>  |  <family>(<arg>)",
+  "companion_attributes": {
+   "transition": "in | out (p:animEffect@transition, default 'in'); entrance rows use in, exit rows use out",
+   "prLst": "free-form property list string, e.g. \"opacity: 0.5\" on the image filter"
+  },
+  "arg_vocabulary": [
+   "1",
+   "across",
+   "down",
+   "downLeft",
+   "horizontal",
+   "in",
+   "inVertical",
+   "left",
+   "right",
+   "up"
+  ]
+ },
+ "family_meanings": {
+  "fade": "whole-object opacity fade",
+  "wipe": "hard-edge directional wipe",
+  "mask": "shape/pattern mask (blinds, checkerboard, circle, diamond, plus, box, randombar, barn, strips, wedge, wheel, dissolve)",
+  "image": "full-image opacity transition used with prLst"
+ },
+ "deck_filters": {
+  "fade": 36,
+  "wipe(down)": 6,
+  "wipe(left)": 1,
+  "wipe(right)": 2,
+  "wipe(up)": 3
+ },
+ "filters": [
+  {
+   "filter": "barn(inVertical)",
+   "base": "barn",
+   "arg": "inVertical",
+   "arg_zh": "垂直对开",
+   "kind": "mask",
+   "semantics_zh": "仓门：两扇（inVertical）或上下（inHorizontal）对开/合拢",
+   "note": "barn(inVertical)/barn(inHorizontal)",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_split",
+    "exit_split"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:321 (first row carrying \"barn(inVertical)\"); used by entrance_split, exit_split",
+   "confidence": "verified"
+  },
+  {
+   "filter": "blinds(horizontal)",
+   "base": "blinds",
+   "arg": "horizontal",
+   "arg_zh": "横向",
+   "kind": "mask",
+   "semantics_zh": "百叶窗：按条带分组、分条推进显现",
+   "note": "参数 horizontal 表示横条",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_blinds",
+    "exit_blinds"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:63 (first row carrying \"blinds(horizontal)\"); used by entrance_blinds, exit_blinds",
+   "confidence": "verified"
+  },
+  {
+   "filter": "box(in)",
+   "base": "box",
+   "arg": "in",
+   "arg_zh": "向内",
+   "kind": "mask",
+   "semantics_zh": "盒状：以矩形框由内向外（in）或由外向内（out）扩张",
+   "note": "box(in)/box(out)",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_box",
+    "exit_box"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:85 (first row carrying \"box(in)\"); used by entrance_box, exit_box",
+   "confidence": "verified"
+  },
+  {
+   "filter": "checkerboard(across)",
+   "base": "checkerboard",
+   "arg": "across",
+   "arg_zh": "横扫",
+   "kind": "mask",
+   "semantics_zh": "棋盘：按棋盘方块分批显现",
+   "note": "checkerboard(across) 从一侧扫到另一侧",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_checkerboard",
+    "exit_checkerboard"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:107 (first row carrying \"checkerboard(across)\"); used by entrance_checkerboard, exit_checkerboard",
+   "confidence": "verified"
+  },
+  {
+   "filter": "circle(in)",
+   "base": "circle",
+   "arg": "in",
+   "arg_zh": "向内",
+   "kind": "mask",
+   "semantics_zh": "圆形：以圆形遮罩由中心向外扩张",
+   "note": "circle(in) 为扩张，circle(out) 为收缩",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_circle",
+    "exit_circle"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:129 (first row carrying \"circle(in)\"); used by entrance_circle, exit_circle",
+   "confidence": "verified"
+  },
+  {
+   "filter": "diamond(in)",
+   "base": "diamond",
+   "arg": "in",
+   "arg_zh": "向内",
+   "kind": "mask",
+   "semantics_zh": "菱形：以菱形遮罩由中心向外扩张",
+   "note": "diamond(in)/diamond(out)",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_diamond",
+    "exit_diamond"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:179 (first row carrying \"diamond(in)\"); used by entrance_diamond, exit_diamond",
+   "confidence": "verified"
+  },
+  {
+   "filter": "dissolve",
+   "base": "dissolve",
+   "arg": null,
+   "arg_zh": null,
+   "kind": "mask",
+   "semantics_zh": "溶解：像素级随机噪点显现",
+   "note": "无参数",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_dissolve",
+    "exit_dissolve"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:201 (first row carrying \"dissolve\"); used by entrance_dissolve, exit_dissolve",
+   "confidence": "verified"
+  },
+  {
+   "filter": "fade",
+   "base": "fade",
+   "arg": null,
+   "arg_zh": null,
+   "kind": "fade",
+   "semantics_zh": "整体淡入/淡出：全部像素按同一透明度曲线过渡",
+   "note": "最常见的进入/退出滤镜",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "emphasis_flash_bulb",
+    "entrance_3d_arrive",
+    "entrance_arc_up",
+    "entrance_ascend",
+    "entrance_boomerang",
+    "entrance_center_revolve",
+    "entrance_descend",
+    "entrance_expand",
+    "entrance_fade",
+    "entrance_faded_swivel",
+    "entrance_faded_zoom",
+    "entrance_float",
+    "entrance_fold",
+    "entrance_glide",
+    "entrance_grow_and_turn",
+    "entrance_pinwheel",
+    "entrance_rise_up",
+    "entrance_sling",
+    "entrance_spinner",
+    "entrance_stretchy",
+    "entrance_unfold",
+    "entrance_whip",
+    "entrance_zip",
+    "exit_3d_arrive",
+    "exit_arc_up",
+    "exit_ascend",
+    "exit_boomerang",
+    "exit_center_revolve",
+    "exit_descend",
+    "exit_ease_in",
+    "exit_expand",
+    "exit_fade",
+    "exit_faded_swivel",
+    "exit_faded_zoom",
+    "exit_float",
+    "exit_fold",
+    "exit_glide",
+    "exit_grow_and_turn",
+    "exit_pinwheel",
+    "exit_rise_up",
+    "exit_sling",
+    "exit_spinner",
+    "exit_stretchy",
+    "exit_unfold",
+    "exit_whip",
+    "exit_zip"
+   ],
+   "used_by_count": 46,
+   "deck_hits": 36,
+   "in_ppt_master": true,
+   "in_reference_deck": true,
+   "source": "pptx_animation_presets.json:214 (first row carrying \"fade\"); used by emphasis_flash_bulb, entrance_3d_arrive, entrance_arc_up, entrance_ascend, entrance_boomerang, entrance_center_revolve, entrance_descend, entrance_expand, entrance_fade, entrance_faded_swivel, entrance_faded_zoom, entrance_float, entrance_fold, entrance_glide, entrance_grow_and_turn, entrance_pinwheel, entrance_rise_up, entrance_sling, entrance_spinner, entrance_stretchy, entrance_unfold, entrance_whip, entrance_zip, exit_3d_arrive, exit_arc_up, exit_ascend, exit_boomerang, exit_center_revolve, exit_descend, exit_ease_in, exit_expand, exit_fade, exit_faded_swivel, exit_faded_zoom, exit_float, exit_fold, exit_glide, exit_grow_and_turn, exit_pinwheel, exit_rise_up, exit_sling, exit_spinner, exit_stretchy, exit_unfold, exit_whip, exit_zip; deck: 36 p:animEffect nodes",
+   "confidence": "verified"
+  },
+  {
+   "filter": "image",
+   "base": "image",
+   "arg": null,
+   "arg_zh": null,
+   "kind": "image",
+   "semantics_zh": "整幅图像式的透明度过渡（配 prLst 使用）",
+   "note": "emphasis_transparency 用它 + prLst=\"opacity: 0.5\"",
+   "transition_attrs": [],
+   "prlst": [
+    "opacity: 0.5"
+   ],
+   "used_by": [
+    "emphasis_transparency"
+   ],
+   "used_by_count": 1,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:1054 (first row carrying \"image\"); used by emphasis_transparency",
+   "confidence": "verified"
+  },
+  {
+   "filter": "plus(in)",
+   "base": "plus",
+   "arg": "in",
+   "arg_zh": "向内",
+   "kind": "mask",
+   "semantics_zh": "十字形：以十字形遮罩扩张",
+   "note": "plus(in)/plus(out)",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_plus",
+    "exit_plus"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:264 (first row carrying \"plus(in)\"); used by entrance_plus, exit_plus",
+   "confidence": "verified"
+  },
+  {
+   "filter": "randombar(horizontal)",
+   "base": "randombar",
+   "arg": "horizontal",
+   "arg_zh": "横向",
+   "kind": "mask",
+   "semantics_zh": "随机线条：按随机条带逐条显现",
+   "note": "randombar(horizontal) 横条",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_random_bars",
+    "exit_random_bars"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:286 (first row carrying \"randombar(horizontal)\"); used by entrance_random_bars, exit_random_bars",
+   "confidence": "verified"
+  },
+  {
+   "filter": "strips(downLeft)",
+   "base": "strips",
+   "arg": "downLeft",
+   "arg_zh": "向左下",
+   "kind": "mask",
+   "semantics_zh": "条带：斜向条带逐条显现",
+   "note": "参数是斜向，如 strips(downLeft)",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_strips",
+    "exit_strips"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:370 (first row carrying \"strips(downLeft)\"); used by entrance_strips, exit_strips",
+   "confidence": "verified"
+  },
+  {
+   "filter": "wedge",
+   "base": "wedge",
+   "arg": null,
+   "arg_zh": null,
+   "kind": "mask",
+   "semantics_zh": "楔形：以缺角扇区旋转展开",
+   "note": "无参数",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_wedge",
+    "exit_wedge"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:416 (first row carrying \"wedge\"); used by entrance_wedge, exit_wedge",
+   "confidence": "verified"
+  },
+  {
+   "filter": "wheel(1)",
+   "base": "wheel",
+   "arg": "1",
+   "arg_zh": null,
+   "kind": "mask",
+   "semantics_zh": "轮辐：以轮子辐条旋转扫过",
+   "note": "wheel(n) 的 n 是辐条数",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_wheel",
+    "exit_wheel"
+   ],
+   "used_by_count": 2,
+   "deck_hits": 0,
+   "in_ppt_master": true,
+   "in_reference_deck": false,
+   "source": "pptx_animation_presets.json:429 (first row carrying \"wheel(1)\"); used by entrance_wheel, exit_wheel",
+   "confidence": "verified"
+  },
+  {
+   "filter": "wipe(down)",
+   "base": "wipe",
+   "arg": "down",
+   "arg_zh": "向下",
+   "kind": "wipe",
+   "semantics_zh": "擦除：沿参数给出的方向推进一条硬边界，逐步露出或掩盖对象",
+   "note": "参数是方向，如 wipe(left)",
+   "transition_attrs": [
+    "in",
+    "out"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_bounce",
+    "entrance_wipe",
+    "exit_bounce",
+    "exit_peek",
+    "exit_wipe"
+   ],
+   "used_by_count": 5,
+   "deck_hits": 6,
+   "in_ppt_master": true,
+   "in_reference_deck": true,
+   "source": "pptx_animation_presets.json:454 (first row carrying \"wipe(down)\"); used by entrance_bounce, entrance_wipe, exit_bounce, exit_peek, exit_wipe; deck: 6 p:animEffect nodes",
+   "confidence": "verified"
+  },
+  {
+   "filter": "wipe(left)",
+   "base": "wipe",
+   "arg": "left",
+   "arg_zh": "向左",
+   "kind": "wipe",
+   "semantics_zh": "擦除：沿参数给出的方向推进一条硬边界，逐步露出或掩盖对象",
+   "note": "参数是方向，如 wipe(left)",
+   "transition_attrs": [],
+   "prlst": [],
+   "used_by": [],
+   "used_by_count": 0,
+   "deck_hits": 1,
+   "in_ppt_master": false,
+   "in_reference_deck": true,
+   "source": "deck: 1 p:animEffect nodes",
+   "confidence": "inferred"
+  },
+  {
+   "filter": "wipe(right)",
+   "base": "wipe",
+   "arg": "right",
+   "arg_zh": "向右",
+   "kind": "wipe",
+   "semantics_zh": "擦除：沿参数给出的方向推进一条硬边界，逐步露出或掩盖对象",
+   "note": "参数是方向，如 wipe(left)",
+   "transition_attrs": [
+    "in"
+   ],
+   "prlst": [
+    "gradientSize: 0.1"
+   ],
+   "used_by": [
+    "entrance_ease_in"
+   ],
+   "used_by_count": 1,
+   "deck_hits": 2,
+   "in_ppt_master": true,
+   "in_reference_deck": true,
+   "source": "pptx_animation_presets.json:569 (first row carrying \"wipe(right)\"); used by entrance_ease_in; deck: 2 p:animEffect nodes",
+   "confidence": "verified"
+  },
+  {
+   "filter": "wipe(up)",
+   "base": "wipe",
+   "arg": "up",
+   "arg_zh": "向上",
+   "kind": "wipe",
+   "semantics_zh": "擦除：沿参数给出的方向推进一条硬边界，逐步露出或掩盖对象",
+   "note": "参数是方向，如 wipe(left)",
+   "transition_attrs": [
+    "in"
+   ],
+   "prlst": [],
+   "used_by": [
+    "entrance_peek"
+   ],
+   "used_by_count": 1,
+   "deck_hits": 3,
+   "in_ppt_master": true,
+   "in_reference_deck": true,
+   "source": "pptx_animation_presets.json:240 (first row carrying \"wipe(up)\"); used by entrance_peek; deck: 3 p:animEffect nodes",
+   "confidence": "verified"
+  }
+ ]
+}

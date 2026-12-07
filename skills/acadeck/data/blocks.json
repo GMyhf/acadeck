@@ -1,0 +1,968 @@
+{
+  "schema_version": 1,
+  "title": "acadeck 可拼接积木库 (composable blocks)",
+  "what_this_is": "页面不是「一页一个模板」，而是「一组积木 + 一套网格」。同样的配色、同样的锚线，靠更换积木组合得到每一页不同的骨架与信息密度。约束的是颜色与字号，不约束版式。",
+  "why": "参考件的专业感来自配色克制（单一 C00000），但它每一页的骨架都在变：巨号数字、图卡、推导、拼贴、双栏对比……丰富感来自组装，不来自加颜色。",
+  "grid": {
+    "canvas_pt": [
+      960,
+      540
+    ],
+    "margin_pt": 36,
+    "cols": 12,
+    "gutter_pt": 12,
+    "col_width_pt": 63,
+    "content_top_pt": 30,
+    "content_bottom_pt": 504,
+    "zones": {
+      "text": {
+        "col_from": 3,
+        "col_to": 9,
+        "note": "对齐参考件的正文列 200.4–720.4 pt"
+      },
+      "bleed": {
+        "col_from": 0,
+        "col_to": 12,
+        "note": "图可以出血到画布边缘"
+      }
+    },
+    "margins_pt": {
+      "top": 30,
+      "right": 36,
+      "bottom": 36,
+      "left": 36
+    },
+    "margins_note": "上边距比左右小：参考件标题在 y=30.8pt，是刻意的（标题更贴顶）"
+  },
+  "styles": {
+    "title": {
+      "size_pt": 36,
+      "bold": true,
+      "color_role": "accent",
+      "align": "left",
+      "note": "与 07-elements-and-continuity.md §3 一致；改这里就是改全篇"
+    },
+    "claim": {
+      "size_pt": 20,
+      "color_role": "muted",
+      "align": "left",
+      "max_lines": 2
+    },
+    "body": {
+      "size_pt": 20,
+      "color_role": "ink",
+      "align": "left",
+      "max_lines": 6
+    },
+    "numeral": {
+      "size_pt": 180,
+      "bold": true,
+      "color_role": "numeral_tint"
+    },
+    "section_name": {
+      "size_pt": 40,
+      "bold": true,
+      "color_role": "accent"
+    },
+    "caption": {
+      "size_pt": 14,
+      "color_role": "muted",
+      "align": "left"
+    },
+    "table_header": {
+      "size_pt": 16,
+      "bold": true,
+      "color_role": "ink"
+    },
+    "table_cell": {
+      "size_pt": 15,
+      "color_role": "ink"
+    },
+    "rule": {
+      "width_pt": 1,
+      "color_role": "accent"
+    },
+    "plate": {
+      "color_role": "accent",
+      "transparency": 0.93
+    },
+    "kpi_value": {
+      "size_pt": 44,
+      "bold": true,
+      "color_role": "accent",
+      "align": "left"
+    },
+    "agenda_num": {
+      "size_pt": 40,
+      "bold": true,
+      "color_role": "accent",
+      "align": "left"
+    },
+    "agenda_name": {
+      "size_pt": 28,
+      "color_role": "ink",
+      "align": "left"
+    },
+    "step_head": {
+      "size_pt": 20,
+      "bold": true,
+      "color_role": "accent",
+      "align": "left"
+    },
+    "step_body": {
+      "size_pt": 16,
+      "color_role": "muted",
+      "align": "left"
+    },
+    "table_head": {
+      "size_pt": 16,
+      "color_role": "ink",
+      "bold": true,
+      "align": "c",
+      "note": "三线表表头：加粗、居中、不填色"
+    }
+  },
+  "blocks": [
+    {
+      "id": "title-rail",
+      "name_zh": "标题锚线",
+      "family": "chrome",
+      "role_fit": [
+        "*"
+      ],
+      "desc": "全篇统一的标题框 + 一条 1pt 细线，位置逐 EMU 固定",
+      "height_pt": 65,
+      "slots": [
+        {
+          "role": "title",
+          "kind": "text",
+          "style": "title",
+          "max_chars": 18
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "title",
+          "box": [
+            0,
+            0,
+            1.0,
+            0.86
+          ],
+          "style": "title",
+          "insets": 0,
+          "anchor": "ctr"
+        },
+        {
+          "role": "rule",
+          "box": [
+            0,
+            0.92,
+            1.0,
+            0.0
+          ],
+          "style": "rule"
+        }
+      ]
+    },
+    {
+      "id": "claim-line",
+      "name_zh": "一句话主张",
+      "family": "text",
+      "role_fit": [
+        "anchor",
+        "zoom",
+        "accumulate"
+      ],
+      "desc": "标题下的一句话，全篇信息密度的基准（10 秒可读）",
+      "height_pt": 34,
+      "slots": [
+        {
+          "role": "claim",
+          "kind": "text",
+          "style": "claim",
+          "max_chars": 28
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "claim",
+          "box": [
+            0,
+            0,
+            1.0,
+            1.0
+          ],
+          "style": "claim"
+        }
+      ]
+    },
+    {
+      "id": "hero-number",
+      "name_zh": "巨号数字",
+      "family": "emphasis",
+      "role_fit": [
+        "anchor",
+        "cover"
+      ],
+      "desc": "一个数字当主角，配一行解释。全页只允许一处强调",
+      "height_pt": 210,
+      "slots": [
+        {
+          "role": "number",
+          "kind": "text",
+          "style": "numeral",
+          "max_chars": 4
+        },
+        {
+          "role": "caption",
+          "kind": "text",
+          "style": "body",
+          "max_chars": 24
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "number",
+          "box": [
+            0,
+            0,
+            0.55,
+            0.74
+          ],
+          "style": "numeral",
+          "insets": 0
+        },
+        {
+          "role": "caption",
+          "box": [
+            0,
+            0.78,
+            1.0,
+            0.22
+          ],
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "figure-hero",
+      "name_zh": "整幅图卡",
+      "family": "media",
+      "role_fit": [
+        "anchor",
+        "zoom"
+      ],
+      "desc": "一张图占满可用宽度，图注在下。图≥60%页宽",
+      "height_pt": 300,
+      "slots": [
+        {
+          "role": "figure",
+          "kind": "picture",
+          "min_area_ratio": 0.3
+        },
+        {
+          "role": "caption",
+          "kind": "text",
+          "style": "caption",
+          "max_chars": 40
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "figure",
+          "box": [
+            0,
+            0,
+            1.0,
+            0.9
+          ],
+          "style": "picture"
+        },
+        {
+          "role": "caption",
+          "box": [
+            0,
+            0.93,
+            1.0,
+            0.07
+          ],
+          "style": "caption"
+        }
+      ]
+    },
+    {
+      "id": "figure-callouts",
+      "name_zh": "图标 + 引线标注",
+      "family": "media",
+      "role_fit": [
+        "anchor"
+      ],
+      "desc": "图 + 2~3 条引线标注，用于装置/几何示意",
+      "height_pt": 300,
+      "slots": [
+        {
+          "role": "figure",
+          "kind": "picture"
+        },
+        {
+          "role": "callouts",
+          "kind": "list",
+          "max_items": 3,
+          "style": "caption"
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "figure",
+          "box": [
+            0,
+            0,
+            0.72,
+            1.0
+          ],
+          "style": "picture"
+        },
+        {
+          "role": "callouts",
+          "box": [
+            0.75,
+            0,
+            0.25,
+            1.0
+          ],
+          "style": "caption",
+          "layout": "stack"
+        }
+      ]
+    },
+    {
+      "id": "two-col-compare",
+      "name_zh": "双栏对比",
+      "family": "structure",
+      "role_fit": [
+        "anchor",
+        "regroup"
+      ],
+      "desc": "左右并列，中间一条 1pt 竖线；两侧结构必须同构",
+      "height_pt": 260,
+      "slots": [
+        {
+          "role": "left_head",
+          "kind": "text",
+          "style": "table_header",
+          "max_chars": 10
+        },
+        {
+          "role": "left_body",
+          "kind": "text",
+          "style": "body",
+          "max_lines": 4
+        },
+        {
+          "role": "right_head",
+          "kind": "text",
+          "style": "table_header",
+          "max_chars": 10
+        },
+        {
+          "role": "right_body",
+          "kind": "text",
+          "style": "body",
+          "max_lines": 4
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "left_head",
+          "box": [
+            0,
+            0,
+            0.47,
+            0.12
+          ],
+          "style": "table_header"
+        },
+        {
+          "role": "left_body",
+          "box": [
+            0,
+            0.15,
+            0.47,
+            0.85
+          ],
+          "style": "body"
+        },
+        {
+          "role": "rule",
+          "box": [
+            0.5,
+            0,
+            0.0,
+            1.0
+          ],
+          "style": "rule"
+        },
+        {
+          "role": "right_head",
+          "box": [
+            0.53,
+            0,
+            0.47,
+            0.12
+          ],
+          "style": "table_header"
+        },
+        {
+          "role": "right_body",
+          "box": [
+            0.53,
+            0.15,
+            0.47,
+            0.85
+          ],
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "three-line-table",
+      "name_zh": "三线表",
+      "family": "data",
+      "role_fit": [
+        "anchor",
+        "peel"
+      ],
+      "desc": "只留顶线/表头线/底线，竖线全去；数字右对齐",
+      "height_pt": 220,
+      "slots": [
+        {
+          "role": "table",
+          "kind": "table",
+          "max_rows": 6,
+          "max_cols": 5
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "table",
+          "box": [
+            0,
+            0,
+            1.0,
+            1.0
+          ],
+          "style": "three_line",
+          "rules": [
+            {
+              "edge": "top",
+              "width_pt": 1.5
+            },
+            {
+              "edge": "header_bottom",
+              "width_pt": 1.0
+            },
+            {
+              "edge": "bottom",
+              "width_pt": 1.5
+            }
+          ]
+        }
+      ],
+      "content_contract": {
+        "table": {
+          "headers": [
+            "列名…"
+          ],
+          "rows": [
+            [
+              "单元格…"
+            ]
+          ],
+          "col_weights": [
+            "可选，默认等宽，按整数比例"
+          ],
+          "note": "给 headers/rows 就展开成可编辑文本框 + 三条线；不给则标 pending"
+        }
+      }
+    },
+    {
+      "id": "equation-brace",
+      "name_zh": "大括号公式组",
+      "family": "math",
+      "role_fit": [
+        "anchor",
+        "accumulate"
+      ],
+      "desc": "左侧大括号 + 2~4 条命名公式，用于理论骨架总览",
+      "height_pt": 220,
+      "slots": [
+        {
+          "role": "equations",
+          "kind": "omml_list",
+          "min_items": 2,
+          "max_items": 4,
+          "each": {
+            "label_max_chars": 8
+          }
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "brace",
+          "box": [
+            0,
+            0,
+            0.05,
+            1.0
+          ],
+          "style": "brace",
+          "prst": "leftBrace"
+        },
+        {
+          "role": "equations",
+          "box": [
+            0.07,
+            0,
+            0.93,
+            1.0
+          ],
+          "style": "stack"
+        }
+      ]
+    },
+    {
+      "id": "equation-single",
+      "name_zh": "单条推导式",
+      "family": "math",
+      "role_fit": [
+        "accumulate",
+        "zoom"
+      ],
+      "desc": "一条公式 + 一句结论；配合 Morph 逐条累加，是推导页的主力",
+      "height_pt": 120,
+      "slots": [
+        {
+          "role": "equation",
+          "kind": "omml",
+          "style": {
+            "size_pt": 26
+          }
+        },
+        {
+          "role": "note",
+          "kind": "text",
+          "style": "body",
+          "max_chars": 20
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "equation",
+          "box": [
+            0,
+            0,
+            0.68,
+            0.62
+          ],
+          "style": "omml"
+        },
+        {
+          "role": "note",
+          "box": [
+            0.7,
+            0,
+            0.3,
+            0.62
+          ],
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "kpi-row",
+      "name_zh": "并排指标",
+      "family": "data",
+      "role_fit": [
+        "anchor",
+        "peel"
+      ],
+      "desc": "2~4 个数字并排，各自带单位与标签（≤4，超了就是堆）",
+      "height_pt": 150,
+      "slots": [
+        {
+          "role": "kpis",
+          "kind": "list",
+          "max_items": 4,
+          "each": {
+            "value_max_chars": 6,
+            "label_max_chars": 10
+          }
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "kpis",
+          "box": [
+            0,
+            0,
+            1.0,
+            0.58
+          ],
+          "style": "grid",
+          "emphasis_role": "accent"
+        }
+      ]
+    },
+    {
+      "id": "process-steps",
+      "name_zh": "流程步骤",
+      "family": "structure",
+      "role_fit": [
+        "anchor",
+        "regroup"
+      ],
+      "desc": "3~4 步，编号 + 基线对齐；不用「框+箭头」",
+      "height_pt": 150,
+      "slots": [
+        {
+          "role": "steps",
+          "kind": "list",
+          "min_items": 3,
+          "max_items": 4,
+          "each": {
+            "head_max_chars": 8,
+            "body_max_chars": 18
+          }
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "steps",
+          "box": [
+            0,
+            0,
+            1.0,
+            1.0
+          ],
+          "style": "numbered_row"
+        }
+      ]
+    },
+    {
+      "id": "quote-band",
+      "name_zh": "引语带",
+      "family": "emphasis",
+      "role_fit": [
+        "anchor"
+      ],
+      "desc": "一段原话压在浅色带上，用于文献引述或题目回扣",
+      "height_pt": 120,
+      "slots": [
+        {
+          "role": "quote",
+          "kind": "text",
+          "style": {
+            "size_pt": 24,
+            "bold": true
+          },
+          "max_chars": 40
+        },
+        {
+          "role": "source",
+          "kind": "text",
+          "style": "caption",
+          "max_chars": 30
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "band",
+          "box": [
+            0,
+            0,
+            1.0,
+            1.0
+          ],
+          "style": "plate"
+        },
+        {
+          "role": "quote",
+          "box": [
+            0.04,
+            0.12,
+            0.92,
+            0.58
+          ],
+          "style": "quote"
+        },
+        {
+          "role": "source",
+          "box": [
+            0.04,
+            0.74,
+            0.92,
+            0.18
+          ],
+          "style": "caption"
+        }
+      ]
+    },
+    {
+      "id": "collage-grid",
+      "name_zh": "拼贴网格",
+      "family": "media",
+      "role_fit": [
+        "anchor",
+        "accumulate"
+      ],
+      "desc": "4~9 张小图等距网格，用于过程照片/多组结果并置",
+      "height_pt": 300,
+      "slots": [
+        {
+          "role": "tiles",
+          "kind": "list",
+          "min_items": 4,
+          "max_items": 9,
+          "each": {
+            "kind": "picture",
+            "caption_max_chars": 12
+          }
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "tiles",
+          "box": [
+            0,
+            0,
+            1.0,
+            1.0
+          ],
+          "style": "grid",
+          "gutter_pt": 8
+        }
+      ]
+    },
+    {
+      "id": "section-numeral",
+      "name_zh": "巨号章节页",
+      "family": "chrome",
+      "role_fit": [
+        "divider"
+      ],
+      "desc": "180pt 章节号 + 40pt 章名，全页仅两个元素",
+      "height_pt": 400,
+      "slots": [
+        {
+          "role": "number",
+          "kind": "text",
+          "style": "numeral",
+          "max_chars": 2
+        },
+        {
+          "role": "name",
+          "kind": "text",
+          "style": "section_name",
+          "max_chars": 10
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "number",
+          "box": [
+            0,
+            0,
+            0.6,
+            0.62
+          ],
+          "style": "numeral",
+          "insets": 0
+        },
+        {
+          "role": "name",
+          "box": [
+            0,
+            0.66,
+            1.0,
+            0.18
+          ],
+          "style": "section_name"
+        }
+      ]
+    },
+    {
+      "id": "agenda-list",
+      "name_zh": "目录条目",
+      "family": "chrome",
+      "role_fit": [
+        "cover",
+        "anchor"
+      ],
+      "desc": "2~5 条：44pt 序号 + 28pt 章名，左对齐成列",
+      "height_pt": 300,
+      "slots": [
+        {
+          "role": "items",
+          "kind": "list",
+          "min_items": 2,
+          "max_items": 5,
+          "each": {
+            "num_max_chars": 2,
+            "name_max_chars": 12
+          }
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "items",
+          "box": [
+            0,
+            0,
+            1.0,
+            1.0
+          ],
+          "style": "numbered_column"
+        }
+      ]
+    },
+    {
+      "id": "body-paragraph",
+      "name_zh": "正文段",
+      "family": "text",
+      "role_fit": [
+        "anchor",
+        "accumulate",
+        "peel"
+      ],
+      "desc": "2~4 行正文，行距 125%，每行不超过 28 字；用于把数字解释成人话",
+      "height_pt": 110,
+      "slots": [
+        {
+          "role": "body",
+          "kind": "text",
+          "style": "body",
+          "max_lines": 4,
+          "max_chars": 66
+        }
+      ],
+      "anatomy": [
+        {
+          "role": "body",
+          "box": [
+            0,
+            0,
+            1.0,
+            1.0
+          ],
+          "style": "body"
+        }
+      ]
+    }
+  ],
+  "composition_rules": [
+    "同一页只允许一个 emphasis 家族积木（巨号数字 / 引语带），否则主次不分。",
+    "相邻两页不得用同一骨架（family 序列不能连续三次相同）；这是「每页给人多样性」的硬指标。",
+    "每页至少一个 media 或 data 积木；纯文字页连续不超过 1 页。",
+    "text 区积木一律对齐 text zone（col 3~9）；只有 media 积木允许出血到 bleed zone。",
+    "所有积木共用同一套 styles，不得在实例上改字号/颜色（要改就改 styles）。",
+    "单页积木数 ≤ 5；超过说明这页该拆成两个物理页（配合 Morph）。"
+  ],
+  "list_layouts": {
+    "_note": "列表型积木（kpis/items/steps/callouts）由 compose_page.py 展开成若干文字图元。这里定义展开后的版式。",
+    "kpis": {
+      "axis": "x",
+      "gap_pt": 18,
+      "parts": [
+        {
+          "from": "value",
+          "style": "kpi_value",
+          "box": [
+            0,
+            0,
+            1,
+            0.62
+          ]
+        },
+        {
+          "from": "label",
+          "style": "caption",
+          "box": [
+            0,
+            0.66,
+            1,
+            0.34
+          ]
+        }
+      ]
+    },
+    "items": {
+      "axis": "y",
+      "gap_pt": 14,
+      "parts": [
+        {
+          "from": "num",
+          "style": "agenda_num",
+          "box": [
+            0,
+            0,
+            0.12,
+            1
+          ]
+        },
+        {
+          "from": "name",
+          "style": "agenda_name",
+          "box": [
+            0.14,
+            0,
+            0.86,
+            1
+          ]
+        }
+      ]
+    },
+    "steps": {
+      "axis": "x",
+      "gap_pt": 16,
+      "parts": [
+        {
+          "from": "head",
+          "style": "step_head",
+          "box": [
+            0,
+            0,
+            1,
+            0.45
+          ]
+        },
+        {
+          "from": "body",
+          "style": "step_body",
+          "box": [
+            0,
+            0.5,
+            1,
+            0.5
+          ]
+        }
+      ]
+    },
+    "callouts": {
+      "axis": "y",
+      "gap_pt": 10,
+      "parts": [
+        {
+          "from": "text",
+          "style": "caption",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

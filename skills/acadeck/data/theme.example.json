@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "note": "compose_page.py --draw 用的最小主题。正式流程由 S1 的 design_spec.md 产出同结构文件。",
+  "colors": {
+    "paper": "#FAFAF7",
+    "ink": "#1B1B1B",
+    "muted": "#5C5C5C",
+    "accent": "#C00000",
+    "numeral_tint": "#E8E8E8"
+  },
+  "fonts": {
+    "cn": "微软雅黑",
+    "en": "Arial"
+  }
+}
