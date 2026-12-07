@@ -113,7 +113,7 @@ open(template) ──▶ 快照（母版+版式的 frame / 字号）
 
 CUHK 是唯一有版式装饰的模板（母版 2 枚校徽水印；版式 1/2/4 再叠一条紫色顶带 + 2 校徽）。同一版式（"Title and Content"）在原 4:3 与归一到 16:9 后各渲染一张：
 
-![4:3 原始 vs 16:9 归一 vs uniform vs 占位符框](../.recon/templates/e2e/cuhk/render/compare-4x3-to-16x9.png)
+对比图（4:3 原始 vs 16:9 归一 vs uniform vs 占位符框）在本地 `.recon/templates/e2e/cuhk/render/compare-4x3-to-16x9.png`，`.recon/` 不入库。
 
 - 图 1（BEFORE 4:3，968×727）：顶带高 `78/727 = 10.7%`，左右校徽被边缘裁切（模板图片本身就是裁好的）。
 - 图 2（AFTER stretch，1280×720）：顶带 `58.6/540 = 10.9%`，**满幅**；两枚校徽仍分别贴左/右边缘；与 BEFORE 的相对位置一致。校徽比原来宽 33%（`sx/sy`），这是 stretch 的已知代价。

@@ -75,14 +75,20 @@ def _py(script: str, *args: str) -> list[str]:
 
 
 def build_checks() -> list[Check]:
+    from build_vocab import DEFAULT_PPT_MASTER
+    from latex_to_omml import find_xsl
+
     checks: list[Check] = [
         Check("py_compile", "offline",
               [sys.executable, "-c",
                "import compileall,sys;"
                "sys.exit(0 if compileall.compile_dir(r'%s', quiet=2) else 1)" % HERE]),
         Check("vocab_integrity", "offline", _py("verify_vocab.py", "--quiet")),
-        Check("vocab_sync", "offline", _py("build_vocab.py", "--check")),
-        Check("omml_self_test", "offline", _py("latex_to_omml.py", "--self-test")),
+        # build_vocab reads the author's local ppt-master checkout; Office ships the XSL.
+        Check("vocab_sync", "offline", _py("build_vocab.py", "--check"),
+              needs=(str(DEFAULT_PPT_MASTER),), note="ppt-master scripts not present"),
+        Check("omml_self_test", "offline", _py("latex_to_omml.py", "--self-test"),
+              needs=(str(find_xsl() or "MML2OMML.XSL"),), note="Office MML2OMML.XSL not found"),
         Check("palettes", "offline", _py("check_palettes.py")),
         Check("plan_example", "offline",
               _py("verify_plan.py", str(HERE.parent / "assets" / "plan.example.json"))),
@@ -95,10 +101,12 @@ def build_checks() -> list[Check]:
                   "--verify")),
         Check("template_scan", "offline",
               _py("template_scan.py",
-                  str(HERE.parent / "assets" / "templates" / "cuhk-psychology-4x3.pptx"),
+                  *map(str, sorted((HERE.parent / "assets" / "templates").glob("*.pptx"))),
                   "--verdict")),
         Check("lease_single_writer", "offline", _py("test_lease.py")),
         Check("deck_diff", "offline", _py("test_diff_deck.py")),
+        # relay, serve() startup and Git review; the real-PowerPoint case skips itself
+        Check("collaboration", "offline", _py("test_collaboration.py")),
         Check("review_examples", "offline", _py("make_review_examples.py", "--verify")),
         Check("style_probe", "offline",
               _py("probe_style.py", "--deck",
@@ -261,6 +269,14 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"SKIP  {c.name:22s} (com group unavailable: {com_why})")
             results.append({"name": c.name, "group": c.group, "status": "skip",
                             "detail": com_why})
+            continue
+        missing = [n for n in c.needs if not Path(n).exists()]
+        if missing and c.argv:
+            skipped += 1
+            if not args.quiet:
+                print(f"SKIP  {c.name:22s} ({c.note or 'missing input'}: {missing[0]})")
+            results.append({"name": c.name, "group": c.group, "status": "skip",
+                            "detail": f"missing {missing}"})
             continue
         if not c.argv:
             skipped += 1

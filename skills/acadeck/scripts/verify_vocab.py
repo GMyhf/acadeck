@@ -80,6 +80,7 @@ class Report:
     def __init__(self, quiet: bool = False) -> None:
         self.quiet = quiet
         self.results: List[Tuple[str, bool, str]] = []
+        self.skipped: List[Tuple[str, str]] = []
         self.section = ""
 
     def start(self, section: str) -> None:
@@ -96,6 +97,11 @@ class Report:
                 line += f": {detail}"
             print(line)
         return ok
+
+    def skip(self, name: str, detail: str) -> None:
+        """An optional local input is absent: say so, but do not count it as a failure."""
+        self.skipped.append((name, detail))
+        print(f"[SKIP] {name}: {detail}")
 
     def counts(self) -> Tuple[int, int]:
         passed = sum(1 for _, ok, _ in self.results if ok)
@@ -636,7 +642,10 @@ def verify(
     # ---------------- schema legality ----------------
     report.start("schema legality (ISO/IEC 29500 pml.xsd)")
     schema_file, why = find_schema(schema_path)
-    if schema_file is None:
+    if schema_file is None and schema_path is None:
+        # Nothing was requested: the schema is a local download, not part of the repo.
+        report.skip("schema legality", why)
+    elif schema_file is None:
         report.check("pml.xsd available", False, why)
         report.check("skeleton elements/attributes checked against the schema", False, "skipped, no schema")
         report.check("ISO transition element list checked against the schema", False, "skipped, no schema")
@@ -756,8 +765,10 @@ def verify(
 
     # ---------------- deck cross-check ----------------
     report.start("reference deck cross-check")
-    if not deck_dir.is_dir():
-        report.check("reference deck present", False, f"{deck_dir} not found (optional)")
+    if not deck_dir.is_dir() and deck_dir == DEFAULT_DECK:
+        report.skip("reference deck cross-check", f"{deck_dir} not found (optional)")
+    elif not deck_dir.is_dir():
+        report.check("reference deck present", False, f"{deck_dir} not found")
     else:
         p_ctn = f"{{{PML_NS}}}cTn"
         p_anim = f"{{{PML_NS}}}animEffect"
@@ -895,7 +906,8 @@ def verify(
     # ---------------- summary ----------------
     passed, failed = report.counts()
     print("\n=== result ===")
-    print(f"checks : {passed} passed, {failed} failed, {passed + failed} total")
+    print(f"checks : {passed} passed, {failed} failed, {passed + failed} total"
+          + (f", {len(report.skipped)} optional section(s) skipped" if report.skipped else ""))
     verified = sum(1 for p in presets if p["confidence"] == "verified") + sum(
         1 for t in transitions if t["confidence"] == "verified"
     )

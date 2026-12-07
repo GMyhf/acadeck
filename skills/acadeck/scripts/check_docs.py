@@ -51,7 +51,7 @@ def _force_utf8_stdout() -> None:
 def markdown_files() -> list[Path]:
     out = []
     for p in ROOT.rglob("*.md"):
-        if any(part in SKIP_DIRS for part in p.parts):
+        if any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts):
             continue
         out.append(p)
     return sorted(out)
@@ -61,6 +61,7 @@ def check_links(files: list[Path]) -> list[str]:
     bad = []
     for md in files:
         text = md.read_text(encoding="utf-8", errors="ignore")
+        text = re.sub(r"`[^`\n]*`", "", text)   # `![](...)` in inline code is not a link
         for m in re.finditer(r"\]\(([^)\s]+)\)", text):
             target = m.group(1)
             if target.startswith(("http://", "https://", "mailto:", "#")):

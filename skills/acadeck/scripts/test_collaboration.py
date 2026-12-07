@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 import unittest
 
 from collaboration_git import asset_path, git, review
+import live_powerpoint
 from live_powerpoint import make_server
 from live_protocol import FIELDS, Relay
 from revision_plan import load
@@ -87,6 +88,40 @@ class RelayTests(unittest.TestCase):
         self.assertIsNone(relay.next("demo", new)["job"])
         relay.resolve("demo", new, "first")
         self.assertEqual(relay.next("demo", new)["job"]["id"], "following")
+
+
+class ServeStartupTests(unittest.TestCase):
+    """serve() itself: TLS is stubbed so no certificate is needed."""
+
+    def test_serve_writes_private_capability_file_once(self):
+        from argparse import Namespace
+        from unittest import mock
+
+        class FakeContext:
+            def __init__(self, *_):
+                pass
+
+            def load_cert_chain(self, *_):
+                pass
+
+            def wrap_socket(self, sock, server_side):
+                return sock
+
+        with tempfile.TemporaryDirectory(prefix="acadeck-serve-") as directory:
+            settings = Path(directory) / "live.json"
+            args = Namespace(public_url=None, port=0, bind="127.0.0.1", cert="c.pem", key="k.pem",
+                             settings=settings)
+            with mock.patch.object(live_powerpoint.ssl, "SSLContext", FakeContext), \
+                    mock.patch.object(live_powerpoint.ThreadingHTTPServer, "serve_forever"), \
+                    mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+                live_powerpoint.serve(args)
+                keys = json.loads(settings.read_text(encoding="utf-8"))
+                self.assertEqual(set(keys), {"url", "agent_token", "editor_token"})
+                if os.name != "nt":
+                    self.assertEqual(settings.stat().st_mode & 0o777, 0o600)
+                with self.assertRaises(FileExistsError):
+                    live_powerpoint.serve(args)
+            self.assertEqual(json.loads(settings.read_text(encoding="utf-8")), keys)
 
 
 class GitReviewTests(unittest.TestCase):
